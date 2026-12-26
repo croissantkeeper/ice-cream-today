@@ -1,17 +1,39 @@
-# Will the ice cream make it home?
+# Will it make it home?
 
-Two pages:
+**Ice cream, iced coffee and hot coffee in Bryan and College Station, Texas.** Pick your home and what you're buying. The page says what hour to go, and whether to walk, bike, drive or take the bus.
 
-- **`bcs/`: Will it make it home?** Ice cream, iced coffee and hot coffee in Bryan and College Station, Texas. One bar per hour shows when to go; walking, biking, driving and the bus are compared side by side. Uses today's National Weather Service forecast.
-- **`web/`: Ice cream countdown.** Metro Phoenix, with bus timetables. The rest of this file is mostly about this one.
+### [Open the page](https://croissantkeeper.github.io/ice-cream-today/bcs/)
 
-Live: <https://croissantkeeper.github.io/ice-cream-today/> and <https://croissantkeeper.github.io/ice-cream-today/web/>
+![How to read the page: one bar for each hour you could leave home. Taller bars mean the ice cream gets home less melted. Blue is hard or a bit soft, pink is half melted, brown is soup.](docs/how-to-read.png)
 
-For the Bryan and College Station page, `src/build_bcs.py` and then `src/bcs_coffee.py` make `bcs/town.json`, `src/bcs_bus.py` turns the two bus timetables into `bcs/bus.json` (checked by `tests/bus.test.mjs`), `src/bcs_scene.js` is bundled into `bcs/scene.js` (three.js, MIT, see `bcs/LICENSE-three.txt`), and `node tests/bcs.test.mjs` checks its walking distances against scipy and its melting times against two published studies. The method, sources and limits are in [docs/how-it-works.md](docs/how-it-works.md). The raw files go in `data/raw/bcs/`; there is no download script for them yet.
+![A pint in a bag at 100°F: still hard 5 minutes after leaving the store, a bit soft at 18, half melted at 35 and soup at 50. The heat, the distance and how it is carried decide the result.](docs/on-the-way-home.png)
+
+## Where the numbers come from
+
+| What | Source |
+|---|---|
+| Weather | National Weather Service hourly forecast, loaded live |
+| Stores, coffee shops, streets, parks | Overture Maps, 16 December 2026 release (streets, parks and water © OpenStreetMap contributors) |
+| Buses | Published Aggie Spirit and Brazos Transit District timetables, not live |
+| Melting | Fitted to one lab study and checked against another |
+| Coffee, and heat from your hand | Rough estimates, not checked against a test |
+
+Method, sources and limits: [docs/how-it-works.md](docs/how-it-works.md).
+
+<details><summary>Rebuild or test it</summary>
+
+- `src/build_bcs.py`, then `src/bcs_coffee.py`: streets, stores and coffee shops (`bcs/town.json`). The raw files go in `data/raw/bcs/`; there is no download script for these yet.
+- `src/bcs_bus.py`: bus timetables (`bcs/bus.json`). Download steps are at the top of the file. The Aggie Spirit timetable ends on 11 May 2027.
+- `src/bcs_base.py`, then `src/bcs_map.py`: map colors and names (`bcs/map.json`).
+- `src/bcs_scene.js`: the 3D scene, bundled into `bcs/scene.js` with three.js (MIT, see `bcs/LICENSE-three.txt`).
+- `src/bcs_figures.cjs`: the two pictures above, drawn with the page's own scene and model.
+- `node tests/bcs.test.mjs` checks walking distances and melting; `node tests/bus.test.mjs` checks bus trips.
+
+</details>
 
 ## Phoenix page
 
-An ice cream countdown for people without a car in metro Phoenix. Pick a home, a store and a time, and see whether a pint gets home by bus or on foot hard, soft or as soup.
+**[Ice cream countdown](https://croissantkeeper.github.io/ice-cream-today/web/)** for people without a car in metro Phoenix. Pick a home, a store and a time, and see whether a pint gets home by bus or on foot hard, soft or as soup.
 
 **The melting speed is an estimate based on published lab tests**, explained in [docs/how-it-works.md](docs/how-it-works.md). The page has a field to replace it with your own measurement.
 

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ice cream countdown</title>
+<meta name="claude:search" content="Ice cream countdown for Phoenix. Pick a home on the map, a grocery store, a day and a departure time, and a doodled tower of colorful scoops shows whether the ice cream gets home by bus or on foot hard, soft or as soup. Includes a city map, best time to leave, and a field to replace the estimated melting speed with your own test. Lilac, hand-drawn, playful calculator, simulator, melt timer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4d5e1,#2c212b);--ink:light-dark(#35241f,#f6ecdf);--card:light-dark(#fbf6ee,#3d2f3b);--red:light-dark(#a83a5b,#f09ab3);--on:light-dark(#fff,#2c212b);--none:light-dark(#c8b6c4,#5d4b59);--water:light-dark(#f1e8ef,#382a36);
+--s0:#a8d5ea;--s1:#f8d93f;--s2:#ee9634;--s3:#7a4630;--hand:255px 18px 225px 18px/18px 225px 18px 255px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+h1,h2,.verdict{font-family:"Gochi Hand","Comic Sans MS",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:32px;margin-bottom:8px}p{margin:0;max-width:44em}
+section,header,footer{padding:0 max(5vw,16px);max-width:1340px;margin:auto}header{padding-top:24px}section{padding-block:22px}
+.top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:20px 40px;align-items:center}
+#cone{width:100%;height:640px;display:block}
+.verdict{font-size:clamp(42px,6vw,68px)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+label{font-size:14px;display:block}
+select,input[type=text],input[type=number],button{font:inherit;color:inherit;width:100%;min-height:44px;border:2px solid var(--ink);border-radius:var(--hand);background:var(--card);padding:8px 12px}
+button{cursor:pointer;width:auto}button.go{background:var(--red);color:var(--on);border-color:var(--red)}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0;display:block}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px}.check input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.trip{display:flex;height:42px;border:2px solid var(--ink);border-radius:var(--hand);overflow:hidden;margin:10px 0 6px}.trip i{display:grid;place-items:center;font-style:normal;font-size:14px;color:#35241f;background:#e79bb0;overflow:hidden}.trip i+i{border-left:2px solid var(--ink)}.trip i.b{background:#a8d5ea}.trip i.w{background:#fbf0c4}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.key b{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:5px;margin-right:6px;vertical-align:-2px}
+.row{display:flex;gap:12px;align-items:center}.row>input{flex:1}
+#bars{display:flex;align-items:flex-end;gap:3px;height:130px;border-bottom:2px solid var(--ink);padding:0}
+#bars button{flex:1;min-height:3px;padding:0;border:2px solid var(--ink);border-bottom:0;border-radius:9px 12px 0 0/12px 8px 0 0}#bars button.on{outline:3px solid var(--ink);outline-offset:1px}
+.mapbox{position:relative}#map{width:100%;display:block;border:2px solid var(--ink);border-radius:22px 16px 26px 14px;background:var(--water);cursor:pointer;touch-action:pan-y}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}.zoom button{width:44px;padding:0;font-size:22px}
+.tally{display:flex;height:34px;border:2px solid var(--ink);border-radius:var(--hand);overflow:hidden;margin:12px 0 8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+footer{padding-block:12px 48px;font-size:15px}footer li{margin:4px 0;max-width:52em}ul{padding-left:1.2em}a{color:inherit}
+#load{padding:12px 0}
+@media(max-width:640px){.top,.two{grid-template-columns:minmax(0,1fr)}#cone{height:430px}.pic{order:-1}}
+</style></head><body>
+<header><h1>Will the ice cream make it home?</h1><p>Buying ice cream in Phoenix without a car: pick a home, a store and a time to leave, and see whether it arrives hard or as soup.</p><div id="load" role="status">Loading neighborhoods and timetables…</div></header>
+<section class="top">
+ <div class="pic"><svg id="cone" viewBox="0 -40 400 680" role="img" aria-labelledby="verdict"></svg></div>
+ <div>
+  <div class="verdict" id="verdict" aria-live="polite">…</div><p id="why"></p>
+  <div class="trip" id="trip" aria-hidden="true"></div><div class="key" id="parts"></div>
+  <label for="pos" id="posl">After leaving the store</label>
+  <div class="row"><input type="range" id="pos" min="0" max="100" value="100"><button class="go" id="play">Play trip</button></div>
+  <div class="form">
+   <label>Store<select id="store"></select></label>
+   <label>Day<select id="day"><option value="0">Weekday</option><option value="1">Saturday</option><option value="2">Sunday</option></select></label>
+   <label>2026 weather<select id="wx"></select></label>
+   <label>Size<select id="size"><option value="0">Pint</option><option value="1">1.5-quart tub</option><option value="2">Ice cream bar</option></select></label>
+   <label class="check"><input type="checkbox" id="bag">Insulated bag</label>
+   <label class="check"><input type="checkbox" id="inside">Time checkout to the bus</label>
+  </div>
+ </div>
+</section>
+<section><h2 id="besth">Best time to leave</h2><div id="bars"></div><label for="time" id="timel">Leave the store at</label><input type="range" id="time" min="0" max="19" value="15"></section>
+<section><h2>Tap the map to change home</h2>
+ <div class="row" style="margin-bottom:10px"><input type="text" id="find" list="names" placeholder="Search a nearby street or stop, e.g. Central" aria-label="Search a nearby street or stop"><datalist id="names"></datalist></div>
+ <div class="mapbox"><canvas id="map" aria-label="State of the ice cream on arrival, by neighborhood"></canvas><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
+ <div class="tally" id="tally" aria-hidden="true"></div><div class="key" id="tkey"></div>
+ <p id="tnote" style="margin-top:8px"></p></section>
+<section class="two">
+ <div><h2>Use your own melt test</h2><p>The melting speed here is an estimate. Leave ice cream of the size selected above in the shade, with no insulated bag, and time how long it takes to turn to soup. Enter the result and the whole page updates.</p></div>
+ <div><div class="form" style="margin-top:0"><label>Air temperature (°F)<input type="number" id="ct" min="40" max="130" inputmode="decimal"></label><label>Minutes until soup<input type="number" id="cm" min="3" max="600" inputmode="decimal"></label></div>
+ <div class="row" style="margin-top:12px"><button class="go" id="cal">Use my result</button><button id="uncal">Back to the estimate</button></div><p id="cnote" role="status" style="margin-top:8px"></p></div>
+</section>
+<footer><h2>How it works, and where it falls short</h2><ul>
+<li><strong>The melting speed is an estimate and has not been tested.</strong> It tracks how much heat the ice cream absorbs: at 15% of the heat for a full melt it counts as soft, at 40% half melted, at 70% soup. An insulated bag is assumed to block 65% of the heat. Direct sun is not included and would melt it faster.</li>
+<li>Walking and waiting use the outdoor temperature on a typical day or the hottest day of the month; the bus or train is taken as 75°F. Half the walking is assumed to come before the ride and half after.</li>
+<li>Routes come from the Valley Metro timetable updated in December 2026, and that winter schedule is used all year. Transit is assumed to run on time. Walking is 2.7 mph, up to half a mile to or from a stop, or one mile when walking all the way.</li>
+<li>Each neighborhood is one census block group with one stand-in home, and lists up to three large chain stores, the quickest to get home from. Store distances are straight lines. Gray means no route within these limits, not that nobody can get home.</li>
+<li>This shows whether ice cream melts, not whether food is safe to eat.</li>
+<li>Data: <a href="https://www.phoenixopendata.com/dataset/valley-metro-bus-schedule">Valley Metro timetable</a>, <a href="https://registry.opendata.aws/noaa-ghcnh/">NOAA hourly airport temperatures</a> (through December 21), <a href="https://overturemaps.org/">Overture Maps</a> stores and streets (streets © OpenStreetMap contributors), and US Census Bureau 2020–2024 estimates of car-free households.</li>
+</ul></footer>
+<script type="module">
+{
+const $=i=>document.getElementById(i), NAMES=['still hard','a bit soft','half melted','soup'], COL=['--s0','--s1','--s2','--s3'], css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SIZES=[{m:.30,a:.041},{m:.80,a:.075},{m:.07,a:.013}], LIM=[.15,.4,.7];
+const S={h:-1,store:0,day:0,wx:'7h',size:0,bag:false,inside:false,time:12,k:[1,1,1],z:1,ct:'',cm:''};
+let H=[],W=[],pos=1,anim=0;
+const mins=i=>487+i*40, clock=t=>{t=Math.round(t)%1440;const h=t/60|0;return (h%12||12)+':'+String(t%60).padStart(2,'0')+(h<12?' am':' pm')};
+const temp=t=>{const m=W[parseInt(S.wx)-1],a=S.wx.endsWith('h')?m.hot:m.typical,x=Math.min(t/60,23),i=x|0;return a[i]+(a[Math.min(i+1,23)]-a[i])*(x-i)};
+// Share of the heat needed for a full melt that is absorbed per minute at a given air temperature
+const rate=(F,bus,s=S.size,k=S.k[s],bag=S.bag)=>k*(bag?.35:1)*(bus?8:10)*SIZES[s].a*Math.max((F-32)/1.8+8,0)*60/(SIZES[s].m*195000);
+const state=f=>f<LIM[0]?0:f<LIM[1]?1:f<LIM[2]?2:3;
+function trip(h,si,ti){const s=h.s[si];if(!s)return null;const e=s[2+S.day].slice(ti*4,ti*4+4);if(e[0]==='~')return null;
+ let [w,a,b,r]=[...e].map(c=>c.charCodeAt(0)-33);let start=mins(ti);if(S.inside&&a>5){start+=a-5;a=5}
+ const g=r?[['walk',w/2,0],['wait',a,0],['ride',r,1],['wait',b,0],['walk',w/2,0]]:[['walk',w,0]];return{seg:g.filter(x=>x[1]>0),start,total:w+a+b+r,w,a:a+b,r}}
+function melt(t,upto=1e9){let f=0,x=0,soup=null;for(const[,d,b]of t.seg){const n=Math.min(d,upto-x);if(n<=0)break;const q=rate(b?75:temp(t.start+x+n/2),b);if(soup===null&&f+q*n>=LIM[2])soup=x+(LIM[2]-f)/q;f+=q*n;x+=n}return{f,soup}}
+// Hand-drawn tower: flat colour sits slightly off its ink outline; heat squashes scoops, then drips, then puddles
+const FL=['#fbf0c4','#e08aa2','#ee9a35','#f8d93f','#5f9e4b','#a8d5ea','#f4bd7c','#7a4630'], rnd=n=>{const v=Math.sin(n*127.1+3)*43758.5;return v-Math.floor(v)};
+const ink=(d,w=3)=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const both=(d,c)=>`<path d="${d}" fill="${c}" transform="translate(3 3)"/>`+ink(d);
+function scoop(i,x,y,w,h,m){const c=FL[i],r=k=>rnd(i*31+k),top=`M${x-w} ${y}C${x-w-3} ${y-h*1.0} ${x-w*.62} ${y-h*1.38} ${x+r(1)*6-3} ${y-h*1.38}S${x+w+4} ${y-h*.95} ${x+w} ${y}Z`;
+ const n=7,W=w*1.17,s=2*W/n;let d=`M${x-W} ${y-3}`;for(let k=0;k<n;k++)d+=`q${s/2} ${-(7+r(k)*5)*(1-m*.5)} ${s} ${k%2?2:-2}`;d+=`q7 9 -4 13`;for(let k=0;k<n;k++)d+=`q${-s/2} ${9+r(k+9)*8} ${-s} ${k%2?-1:1}`;d+='q-9 -5 4 -14Z';
+ const cr=h<16?'':ink(`M${x-w*.55} ${y-h*.72}q${w*.3} ${-h*.3} ${w*.62} ${-h*.2}M${x-w*.1} ${y-h*.5}q${w*.25} ${-h*.18} ${w*.6} ${h*.02}M${x-w*.62} ${y-h*.38}q${w*.12} ${-h*.1} ${w*.26} ${-h*.08}`,2);
+ return both(top,c)+cr+both(d,c)}
+function cone(f){const m=Math.min(f/LIM[2],1),q=m**1.4,over=Math.max(0,Math.min(f/LIM[2]-.35,1)),gap=47-36*q,w=58+14*q,h=40-28*q,B=402;let o='';
+ const R=20,sx=338,sy=30,F='#f8d93f';o+=both(`M${sx-R} ${sy}C${sx-R} ${sy-28} ${sx+R+2} ${sy-26} ${sx+R} ${sy+1}S${sx-R} ${sy+27} ${sx-R} ${sy}Z`,F)+ink([...Array(8)].map((_,k)=>{const a=k*.785+.2,c=Math.cos(a),s=Math.sin(a);return`M${sx+c*31} ${sy+s*31}L${sx+c*(39+m*9)} ${sy+s*(39+m*9)}`}).join(''));
+ if(over>.02)[[5,1],[1,.74],[3,.48],[0,.24]].forEach(([c,k])=>{const a=(40+over*125)*k,b=(5+over*20)*k,y=612;o+=both(`M${200-a} ${y}C${200-a} ${y-b*1.3} ${200-a*.3} ${y-b*.8} ${200} ${y-b}S${200+a+6} ${y-b*1.2} ${200+a} ${y+2}S${200+a*.4} ${y+b*.9} ${200-6} ${y+b}S${200-a-4} ${y+b*1.1} ${200-a} ${y}Z`,FL[c])});
+ const C=`M144 ${B}Q200 ${B-10} 256 ${B}L206 608Q200 617 194 608Z`;let g='';for(let k=-3;k<9;k++)g+=`M${110+k*24} ${B-10}l90 215M${290-k*24} ${B-10}l-90 215`;
+ o+=`<clipPath id="cc"><path d="${C}"/></clipPath><path d="${C}" fill="#dba25c" transform="translate(3 3)"/><g clip-path="url(#cc)">${ink(g,2)}</g>`+ink(C);
+ for(let i=0;i<8;i++){const x=200+Math.sin(i*1.9)*4+q*Math.sin(i*1.3+.6)*12+q*i*2.2,y=B+4-i*gap,ww=w-i*1.5;
+  if(m>.18)[-.75,.1,.8].forEach((k,z)=>{const l=(m-.18)*(26+rnd(i*7+z)*(i?46:120));if((i+z)%2&&i)return;const X=x+k*ww,v=6+rnd(i+z)*3;o+=both(`M${X-v} ${y+4}V${y+8+l}q${v} ${v*1.8} ${2*v} 0V${y+4}`,FL[i])});
+  o+=scoop(i,x,y,ww,h,m)}
+ return o}
+function paint(){const h=H[S.h],t=trip(h,S.store,S.time);$('pos').disabled=$('play').disabled=!t;
+ if(!t){$('verdict').textContent='No way home';$('why').textContent=h.s.length?'Nothing runs at this time. Try another time or store.':'No listed store is within reach on foot or by transit, within this page’s limits. Tap the map to pick another home.';$('cone').innerHTML=cone(0);$('trip').innerHTML='';$('parts').textContent='';$('posl').textContent='After leaving the store';return}
+ const x=t.total*pos,{f}=melt(t,x),end=melt(t),done=pos>=1;$('cone').innerHTML=cone(f);
+ $('verdict').textContent=(done?'Home: ':'Now: ')+NAMES[state(f)];
+ const left=(LIM[2]-end.f)/rate(temp(t.start+t.total),false);
+ $('why').textContent=`From ${h.s[S.store][0]} to near ${h.n}, about ${Math.round(temp(t.start))}°F outside. `+(end.soup!==null?`It turns to soup ${Math.round(end.soup)} min after leaving the store, ${Math.max(1,Math.round(t.total-end.soup))} min before home.`:`Left outside at home, it would last about ${Math.round(left)} more min before turning to soup.`);
+ $('trip').innerHTML=t.seg.map(([n,d])=>`<i class="${n==='ride'?'b':n==='wait'?'w':''}" style="width:${d/t.total*100}%">${d/t.total>.13?n:''}</i>`).join('');
+ $('parts').textContent=`${t.total} min in total: ${t.w} walking`+(t.r?`, ${t.a} waiting, ${t.r} riding`:' (quicker than transit)');
+ $('pos').value=pos*100;$('posl').textContent=`${Math.round(x)} min after leaving the store, ${clock(t.start+x)}`}
+function bars(){const h=H[S.h],r=[...Array(20)].map((_,i)=>{const t=trip(h,S.store,i);return t&&{t,f:melt(t).f}}),ok=r.filter(Boolean),mx=Math.max(1,...ok.map(q=>q.t.total));
+ $('bars').innerHTML=r.map((q,i)=>`<button data-i="${i}" class="${i===S.time?'on':''}" tabindex="-1" style="height:${q?Math.max(8,q.t.total/mx*100):4}%;background:var(${q?COL[state(q.f)]:'--none'})" aria-label="${clock(mins(i))} ${q?q.t.total+' min, '+NAMES[state(q.f)]:'no route'}"></button>`).join('');
+ const b=ok.length?ok.reduce((a,c)=>c.f<a.f?c:a):null;$('besth').textContent=b?`Best time to leave: ${clock(b.t.start)} (${NAMES[state(b.f)]} at home)`:'No route at any time of day';
+ $('timel').textContent=`Leave the store at ${clock(mins(S.time))} (taller bars mean longer trips)`;$('time').value=S.time}
+const cv=$('map'),cx=cv.getContext('2d');let V=null,ST=[];
+function city(){ST=H.map(h=>{let b=9;h.s.forEach((_,j)=>{const t=trip(h,j,S.time);if(t)b=Math.min(b,melt(t).f)});return b===9?-1:state(b)});
+ const n=[0,0,0,0,0];H.forEach((h,i)=>n[ST[i]<0?4:ST[i]]+=h.c);const s=n.reduce((a,b)=>a+b),L=['Still hard','A bit soft','Half melted','Soup','No route'],C=[...COL,'--none'];
+ $('tally').innerHTML=n.map((v,i)=>`<i style="width:${v/s*100}%;background:var(${C[i]})"></i>`).join('');
+ $('tkey').innerHTML=n.map((v,i)=>`<span><b style="background:var(${C[i]})"></b>${L[i]} ${v&&v/s<.005?'under 0.5':Math.round(v/s*100)}%</span>`).join('');
+ $('tnote').textContent=`Shares of the roughly ${(Math.round(s/1000)*1000).toLocaleString('en-US')} car-free households on this map, each using the listed store that melts the ice cream least at this time.`;map()}
+function map(){const w=cv.clientWidth,ht=Math.round(w*Math.min(.77,520/w+.05)),d=devicePixelRatio||1;cv.style.height=ht+'px';cv.width=w*d;cv.height=ht*d;cx.setTransform(d,0,0,d,0,0);
+ const k=Math.min(w/7300,ht/5650)*S.z,p=H[S.h].p,c=S.z>1?p:[4850,3200];V={k,ox:w/2-c[0]*.834*k,oy:ht/2-c[1]*k};const X=x=>x*.834*k+V.ox,Y=y=>y*k+V.oy,cl=[...COL.map(css)],no=css('--none'),bg=css('--water');
+ const tmp=document.createElement('i');tmp.style.color='var(--none)';document.body.append(tmp);const nc=getComputedStyle(tmp).color;tmp.style.color='var(--ink)';const ink=getComputedStyle(tmp).color;tmp.style.color='var(--water)';const wc=getComputedStyle(tmp).color;tmp.remove();
+ cx.lineWidth=.6;cx.strokeStyle=wc;H.forEach((h,i)=>{cx.beginPath();for(let j=0;j<h.g.length;j+=2)j?cx.lineTo(X(h.g[j]),Y(h.g[j+1])):cx.moveTo(X(h.g[j]),Y(h.g[j+1]));cx.closePath();cx.fillStyle=ST[i]<0?nc:cl[ST[i]];cx.fill();cx.stroke()});
+ cx.font='600 14px system-ui';cx.textAlign='center';for(const[n,lo,la]of[['Phoenix',-112.074,33.449],['Glendale',-112.186,33.538],['Mesa',-111.831,33.415],['Tempe',-111.94,33.425],['Scottsdale',-111.899,33.545],['Chandler',-111.841,33.306]]){const x=X((lo+112.5)*1e4),y=Y((33.8-la)*1e4);cx.lineWidth=4;cx.strokeStyle='#fbf6ee';cx.strokeText(n,x,y);cx.fillStyle='#35241f';cx.fillText(n,x,y)}
+ const x=X(p[0]),y=Y(p[1]);cx.beginPath();cx.arc(x,y,9,0,7);cx.fillStyle='#fff';cx.fill();cx.lineWidth=4;cx.strokeStyle='#35241f';cx.stroke()}
+function stores(){const h=H[S.h];$('store').replaceChildren(...h.s.map((s,i)=>new Option(`${s[0]} ${(s[1]*.621).toFixed(1)} mi`,i)));$('store').disabled=!h.s.length;if(S.store>=h.s.length)S.store=0;$('store').value=S.store}
+function all(){for(const i of['day','wx','size'])$(i).value=S[i];$('bag').checked=S.bag;$('inside').checked=S.inside;stores();pos=1;cancelAnimationFrame(anim);paint();bars();city();note();try{localStorage.icecream=JSON.stringify(S)}catch{}}
+function note(){const k=S.k[S.size],r=rate(100,false,S.size,k,false);$('cnote').textContent=(k===1?'Estimate':'Your result')+`: soup in about ${Math.round(LIM[2]/r)} min at 100°F in the shade, no insulated bag.`}
+function boot(d){let o={};try{o=JSON.parse(localStorage.icecream||'{}')}catch{}Object.assign(S,o,d||{});
+ if(!(S.h>=0&&S.h<H.length)){let b=-1;H.forEach((h,i)=>{const t=trip(h,0,S.time);if(t&&t.r&&t.total>=26&&t.total<=38&&h.c>b){b=h.c;S.h=i}})}
+ $('wx').replaceChildren(...W.flatMap(m=>[new Option(`${MON[m.month-1]} typical ${Math.max(...m.typical)}°F`,m.month+'t'),new Option(`${MON[m.month-1]} hottest ${Math.max(...m.hot)}°F`,m.month+'h')]));
+ $('names').replaceChildren(...[...new Set(H.map(h=>h.n))].map(n=>new Option(n)));$('ct').value=S.ct;$('cm').value=S.cm;$('load').hidden=true;all();
+ for(const i of['day','size','store'])$(i).onchange=e=>{S[i]=+e.target.value;all()};$('wx').onchange=e=>{S.wx=e.target.value;all()};for(const i of['bag','inside'])$(i).onchange=e=>{S[i]=e.target.checked;all()};
+ $('time').oninput=e=>{S.time=+e.target.value;all()};$('bars').onclick=e=>{const b=e.target.closest('button');if(b){S.time=+b.dataset.i;all()}};$('pos').oninput=e=>{cancelAnimationFrame(anim);pos=e.target.value/100;paint()};
+ $('play').onclick=()=>{cancelAnimationFrame(anim);if(matchMedia('(prefers-reduced-motion:reduce)').matches){pos=1;return paint()}const t0=performance.now(),go=n=>{pos=Math.min(1,(n-t0)/6000);paint();if(pos<1)anim=requestAnimationFrame(go)};anim=requestAnimationFrame(go)};
+ cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-V.ox)/V.k/.834,y=(e.clientY-r.top-V.oy)/V.k;const hit=H.findIndex(h=>{let c=false;const g=h.g;for(let i=0,j=g.length-2;i<g.length;j=i,i+=2)if(g[i+1]>y!==g[j+1]>y&&x<(g[j]-g[i])*(y-g[i+1])/(g[j+1]-g[i+1])+g[i])c=!c;return c});if(hit>=0){S.h=hit;S.store=0;all()}};
+ $('find').onchange=e=>{const q=e.target.value.trim().toLowerCase();if(!q)return;const i=H.findIndex(h=>h.n.toLowerCase()===q),j=i<0?H.findIndex(h=>h.n.toLowerCase().includes(q)):i;if(j<0){e.target.setCustomValidity('No match. Try another street name.');e.target.reportValidity();e.target.setCustomValidity('');return}S.h=j;S.store=0;S.z=Math.max(S.z,3);all()};
+ $('zin').onclick=()=>{S.z=Math.min(12,S.z*1.7);map()};$('zout').onclick=()=>{S.z=Math.max(1,S.z/1.7);map()};
+ $('ct').oninput=$('cm').oninput=()=>{S.ct=$('ct').value;S.cm=$('cm').value};
+ $('cal').onclick=()=>{const T=+S.ct,m=+S.cm;if(!(T>=40&&T<=130&&m>=3&&m<=600)){$('cnote').textContent='Enter a temperature from 40 to 130 and minutes from 3 to 600.';return}S.k[S.size]=LIM[2]/(rate(T,false,S.size,1,false)*m);all()};$('uncal').onclick=()=>{S.k[S.size]=1;all()};
+ const ro=new ResizeObserver(()=>map());ro.observe(cv.parentElement);const mo=new MutationObserver(()=>map());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',map)}
+try{const get=async(u,say)=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;if(say)$('load').textContent=`Loading neighborhoods and timetables, ${(n/1e6).toFixed(1)} MB received`}return JSON.parse(await new Blob(ch).text())};
+ [H,W]=await Promise.all([get('homes.json',1),get('weather.json')]);
+ const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
+}catch(e){$('load').textContent='The data did not load. Refresh to try again.';console.error(e)}
+}
+</script></body></html>

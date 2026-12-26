@@ -1,0 +1,8 @@
+geopandas
+matplotlib
+numba
+numpy
+pandas
+pyarrow
+scipy
+shapely

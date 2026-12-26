@@ -1,173 +1,220 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Ice cream today?</title>
-<meta name="claude:search" content="Tells people in Bryan and College Station, Texas whether today is a good day to go out for ice cream. Enter a ZIP code or cross street, or share a location; it finds nearby grocery stores, plans the walk home on real streets and uses today's hourly forecast to say if a pint arrives hard, soft or as soup. Lilac, hand-drawn melting cone, map and best-hour bars. Weather decision helper, melt calculator.">
+<title>Will it make it home?</title>
+<meta name="description" content="Ice cream and coffee in Bryan and College Station: see what hour to go and how to get home before it melts or goes cold, from today’s forecast and real streets.">
+<meta name="claude:search" content="Will it make it home? For Bryan and College Station, Texas: whether ice cream, iced coffee or hot coffee survives the trip home by walking, biking, driving or bus, and the best hour to go today. Uses the live National Weather Service forecast, nearby grocery stores and coffee shops, and real streets. Minimal pale blue page with a 3D row of hexagonal bars, one per hour.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" media="print" onload="this.media='all'">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)try{sessionStorage.seen||document.documentElement.classList.add('intro')}catch{}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e4d5e1,#2c212b);--ink:light-dark(#35241f,#f6ecdf);--card:light-dark(#fbf6ee,#3d2f3b);--red:light-dark(#a83a5b,#f09ab3);--on:light-dark(#fff,#2c212b);--none:light-dark(#c8b6c4,#5d4b59);--water:light-dark(#f1e8ef,#382a36);
---s0:#a8d5ea;--s1:#f8d93f;--s2:#ee9634;--s3:#7a4630;--hand:255px 18px 225px 18px/18px 225px 18px 255px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
-h1,h2,.verdict{font-family:"Gochi Hand","Comic Sans MS",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0}
-h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:32px;margin-bottom:8px}p{margin:0;max-width:44em}
-section,header,footer{padding:0 max(5vw,16px);max-width:1340px;margin:auto}header{padding-top:24px}section{padding-block:22px}
-.top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:20px 40px;align-items:center}
-#cone{width:100%;height:640px;display:block}
-.verdict{font-size:clamp(42px,6vw,68px)}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-label{font-size:14px;display:block}
-select,input[type=text],input[type=number],button{font:inherit;color:inherit;width:100%;min-height:44px;border:2px solid var(--ink);border-radius:var(--hand);background:var(--card);padding:8px 12px}
-button{cursor:pointer;width:auto}button.go{background:var(--red);color:var(--on);border-color:var(--red)}
-input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0;display:block}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px}.check input{width:22px;height:22px;accent-color:var(--red);flex:none}
-.trip{display:flex;height:42px;border:2px solid var(--ink);border-radius:var(--hand);overflow:hidden;margin:10px 0 6px}.trip i{display:grid;place-items:center;font-style:normal;font-size:14px;color:#35241f;background:#e79bb0;overflow:hidden}.trip i+i{border-left:2px solid var(--ink)}.trip i.b{background:#a8d5ea}.trip i.w{background:#fbf0c4}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.key b{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:5px;margin-right:6px;vertical-align:-2px}
-.row{display:flex;gap:12px;align-items:center}.row>input{flex:1}
-#bars{display:flex;align-items:flex-end;gap:3px;height:130px;border-bottom:2px solid var(--ink);padding:0}
-#bars button{flex:1;min-height:3px;padding:0;border:2px solid var(--ink);border-bottom:0;border-radius:9px 12px 0 0/12px 8px 0 0}#bars button.on{outline:3px solid var(--ink);outline-offset:1px}
-.mapbox{position:relative}#map{width:100%;display:block;border:2px solid var(--ink);border-radius:22px 16px 26px 14px;background:var(--water);cursor:pointer;touch-action:pan-y}
-.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}.zoom button{width:44px;padding:0;font-size:22px}
-.tally{display:flex;height:34px;border:2px solid var(--ink);border-radius:var(--hand);overflow:hidden;margin:12px 0 8px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
-footer{padding-block:12px 48px;font-size:15px}footer li{margin:4px 0;max-width:52em}ul{padding-left:1.2em}a{color:inherit}
-#load{padding:12px 0}
-@media(max-width:640px){.top,.two{grid-template-columns:minmax(0,1fr)}#cone{height:430px}.pic{order:-1}}
+:root{--bg:#eef5fd;--ink:#2b3a4a;--soft:#5c6c7d;--or:#c4511c;--line:#d3e0ee;--serif:"DM Serif Display",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}
+main,footer{max-width:820px;margin:0 auto;padding:0 20px}p{margin:0}
+main{padding-top:28px}h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+#hello{display:none;position:fixed;inset:16vh 0 auto;z-index:9;text-align:center;font:400 clamp(38px,8vw,72px)/1.2 var(--serif);pointer-events:none}.intro #hello,.bye #hello{display:block}#hello span{display:inline-block;margin:0 .13em;animation:pop .6s cubic-bezier(.3,1.6,.5,1) backwards}#hello span:nth-child(2){animation-delay:.12s}#hello span:nth-child(3){animation-delay:.2s}.bye #hello{opacity:0;transform:translateY(-30px);transition:.45s}@keyframes pop{from{opacity:0;transform:translateY(40px) rotate(-12deg) scale(.6)}}
+main>*,footer{transition:opacity .6s}.intro main>:not(#stage),.intro footer,.intro #tag,.intro #hrs{opacity:0}#tag{transition:opacity .4s}#stage{transition:transform .75s cubic-bezier(.6,0,.2,1)}.intro #stage{transform:translateY(var(--dy,0)) scale(1.06);transition:none}.intro{overflow:hidden}
+.ends .mins{display:flex;align-items:center;gap:6px;margin-top:6px;white-space:nowrap}.ends .mins input{width:52px;height:44px;padding:0 4px!important;text-align:center}.mins i{font-style:normal;font-size:12px;color:var(--or)}.ends{align-items:start}#loc{margin-top:26px;align-self:start}
+#more{margin-top:10px;border:0}#more summary{min-height:44px}#more summary::before{display:none}#more b{color:var(--or);font-weight:400;margin-left:10px}
+.hold{border:0;padding:0;margin:8px 0 0;display:flex;align-items:center;gap:4px}.hold legend{float:left;font-size:14px;color:var(--soft);padding:0 8px 0 0}.hold label{position:relative;min-height:44px;padding:0 14px;display:flex;align-items:center;border-radius:22px;font-size:15px;color:var(--ink);cursor:pointer}.hold input{position:absolute;opacity:0;inset:0}.hold label:has(:checked){background:#fff;font-weight:600;box-shadow:0 2px 10px #2b3a4a1c}.hold label:has(:focus-visible){outline:3px solid #4f86d9}
+.food small{display:block;font-size:12px;font-weight:400;color:var(--soft);line-height:1.2}.food label{flex-direction:column;justify-content:center;line-height:1.3;min-height:52px!important}
+input,select,button{font:inherit;color:inherit}:focus-visible{outline:3px solid #4f86d9;outline-offset:2px}
+.ends{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}.ends>div{position:relative}label{font-size:14px;color:var(--soft)}
+.ends input,.form select,.form input:not([type=checkbox]){display:block;width:100%;height:46px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 14px;color:var(--ink);font-size:16px}
+#loc{height:46px;border:0;border-radius:14px;background:var(--ink);color:#fff;padding:0 16px;display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.hits{position:absolute;top:76px;left:0;right:0;z-index:5;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px #2b3a4a2e}.hits:empty{display:none}.hits button{display:block;width:100%;min-height:44px;border:0;background:none;text-align:left;padding:0 14px;cursor:pointer}.hits button:hover,.hits button:focus{background:var(--bg)}
+#msg{font-size:14px;color:var(--soft);margin-top:6px}#msg:empty{display:none}
+.food{display:flex;flex-wrap:wrap;gap:4px 6px;border:0;padding:0;margin:16px 0 0}.food label{position:relative;font-size:16px;color:var(--ink);padding:0 14px;min-height:44px;display:flex;align-items:center;border-radius:22px;cursor:pointer}.food input{position:absolute;opacity:0;inset:0}.food label:has(:checked){background:#fff;font-weight:600;box-shadow:0 2px 10px #2b3a4a1c}.food label:has(:focus-visible){outline:3px solid #4f86d9}
+#stage{position:relative;height:350px}#c{width:100%;height:100%;display:block;cursor:pointer}#tag{position:absolute;left:0;top:0;pointer-events:none;background:#fff;border-radius:18px;padding:3px 14px;box-shadow:0 3px 12px #2b3a4a26;white-space:nowrap}#tag b{font-family:var(--serif)}
+#walk{display:flex;align-items:center;gap:12px;font-size:15px}#walk input{flex:1;min-width:0;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}#walk input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#cfdcea}#walk input::-moz-range-track{height:6px;border-radius:3px;background:#cfdcea}#walk input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#e8743b;border:4px solid #fff;box-shadow:0 2px 8px #2b3a4a40}#walk input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#e8743b;border:4px solid #fff;box-shadow:0 2px 8px #2b3a4a40}
+#pick,#key{font-size:14px;color:var(--soft);text-align:center}#key{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:4px}#key i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px}
+.say{text-align:center;margin:18px auto 0;max-width:620px}#verdict{font:400 38px/1.25 var(--serif);color:var(--or);text-align:center;margin-top:22px}#tip{margin-top:6px}
+#next{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:16px}.ln{font-size:14px;font-weight:600;padding:1px 10px;border-radius:12px;background:#fff;border-bottom:3px solid var(--l)}#next span{margin-left:4px;text-align:center}
+#live{display:flex;justify-content:center;align-items:center;gap:7px;font-size:14px;color:var(--soft);margin-top:8px}#live i{flex:none;width:9px;height:9px;border-radius:50%;background:#b3bfcc}#live.on i{background:#3c9a62}
+details{border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-size:15px;color:var(--soft);list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"+";width:20px}details[open] summary::before{content:"−"}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;padding-bottom:18px}.check{display:flex;align-items:center;gap:10px;min-height:46px;font-size:16px;color:var(--ink)}.check input{width:22px;height:22px;accent-color:#e8743b}
+footer{font-size:14px;color:var(--soft);padding-bottom:40px}footer p{border-top:1px solid var(--line);padding:14px 0}footer ul{margin:0 0 12px;padding-left:20px}footer a{color:inherit}
+@media(max-width:640px){main{padding-top:16px}.ends{grid-template-columns:repeat(2,minmax(0,1fr))}.ends .mins{gap:4px}.ends .mins input{width:42px}#loc{grid-column:1/-1;justify-content:center;order:-1;margin-top:0}.hold label{padding:0 11px}#stage{height:300px;margin:0 -20px}.food{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 2px}.food label{padding:0 2px;font-size:15px}#verdict{font-size:31px}}
 
-.top{align-items:start}#cone{height:600px}.find{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:4px 0 4px}#loc{display:flex;gap:10px;align-items:center;justify-content:center;width:100%}.or{display:flex;gap:12px;align-items:center;margin:10px 0 4px;font-size:15px}.or::before,.or::after{content:"";flex:1;border-top:2px solid var(--line)}.ql{font-size:15px}#qgo{min-width:64px}
-#hits{position:absolute;top:50px;left:0;right:0;z-index:3;background:var(--card);border:2px solid var(--ink);border-radius:14px;overflow:hidden}#hits:empty{display:none}#hits button{display:block;width:100%;border:0;border-radius:0;text-align:left}#hits button:hover,#hits button:focus{background:var(--water)}
-.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--ink);border-radius:var(--hand);overflow:hidden;margin-top:12px}.seg label{position:relative;font-size:16px;text-align:center;padding:9px 4px;min-height:44px;cursor:pointer;background:var(--card)}.seg label+label{border-left:2px solid var(--ink)}.seg input{position:absolute;opacity:0;inset:0}.seg label:has(:checked){background:#e79bb0;color:#35241f}.seg label:has(:focus-visible){outline:3px solid var(--red);outline-offset:-4px}
-.verdict{margin:14px 0 6px}.tip{margin-top:8px;font-weight:600}[hidden]{display:none!important}#hours{display:flex;gap:3px;font-size:13px}#hours span{flex:1;text-align:center;white-space:nowrap;overflow:visible}
-#bars button{min-height:14px}.st{display:grid;gap:0;margin:0;padding:0;list-style:none}.st button{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:2px solid var(--line);border-radius:0;background:none;padding:10px 4px}.st button[aria-pressed=true]{background:var(--card)}.st b{width:18px;height:18px;border:1.5px solid var(--ink);border-radius:6px}.st small{display:block;font-size:14px}
-.near{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:start}#map{cursor:crosshair}
-@media(max-width:800px){.near{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#cone{height:330px}#hours span:nth-child(even){visibility:hidden}}
-#live{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:10px}#live i{flex:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--none)}#live.on i{background:#5f9e4b}
-footer details{border-top:2px solid var(--line);margin-top:10px}footer summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:16px}footer summary::before{content:"+";width:22px;font-weight:700}footer details[open] summary::before{content:"−"}footer details>:last-child{margin-bottom:14px}footer .form{max-width:520px;margin-top:12px}
+.ends select{display:block;width:100%;height:46px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 10px;font-size:16px;color:var(--ink);text-overflow:ellipsis}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border:0;padding:0;margin:14px 0 0}.how label{position:relative;display:block;padding:8px 6px;border-radius:16px;text-align:center;color:var(--ink);font-size:16px;line-height:1.35;cursor:pointer;min-height:62px;border:1px solid var(--line)}.how input{position:absolute;opacity:0;inset:0}.how small{display:block;font-size:13px;color:var(--soft)}.how small i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.how label:has(:checked){background:#fff;font-weight:600;border-color:#fff;box-shadow:0 2px 10px #2b3a4a1c}.how label:has(:checked) small{font-weight:400}.how label:has(:focus-visible){outline:3px solid #4f86d9}
+#mins{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px}#mins label{display:flex;align-items:center;gap:6px}#mins input{width:54px;height:44px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:center;font-size:16px;color:var(--ink)}#mins i{font-style:normal;font-size:12px;color:var(--or)}
+#next{flex-direction:column}#next div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;font-size:14px}#hrs span{position:absolute;bottom:0;left:0;font-size:13px;color:var(--soft);pointer-events:none;white-space:nowrap}
+#next:empty{display:none}#tip button{border:0;background:none;padding:10px 4px;color:var(--or);text-decoration:underline;cursor:pointer}
+#mapsec{margin-top:26px}.mapbox{position:relative;border-radius:18px;overflow:hidden;background:#fff}#map{display:block;width:100%;cursor:pointer}.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}.zoom button{width:44px;height:44px;border:0;border-radius:14px;background:#fff;box-shadow:0 2px 10px #2b3a4a33;font-size:22px;cursor:pointer}#mapn{font-size:14px;color:var(--soft);margin:8px 0 22px;text-align:center}
+.test button{height:46px;border:0;border-radius:14px;background:#fff;padding:0 16px;cursor:pointer;margin:0 8px 8px 0}.test button:first-of-type{background:var(--ink);color:#fff}
+@media(max-width:640px){.hold label{white-space:nowrap;padding:0 10px}#mins label{font-size:13px;gap:4px}#mins input{width:42px}#mins i{font-size:11px}#hrs span{font-size:12px}.how{gap:5px}.how label{padding:8px 2px}#mins{gap:4px 10px;justify-content:space-between}}
 </style></head><body>
-<header><h1>Should I go get ice cream?</h1><p>For Bryan and College Station. Uses today’s forecast and the streets between the store and your door.</p></header>
-<section class="top">
- <div class="pic"><svg id="cone" viewBox="0 -40 400 680" role="img" aria-labelledby="verdict"></svg></div>
- <div>
-  <button class="go" id="loc"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5C8 16.500 5 13 5.200 9.300 5.500 5 8.500 2.600 12.200 2.700 16 2.800 19 5.500 18.800 9.500 18.600 13.200 15.500 17 12 21.500Z"/><circle cx="12" cy="9.500" r="2.400"/></svg>Find me automatically</button>
-  <div class="or">or</div>
-  <label class="ql" for="q">Type a ZIP code or cross street</label>
-  <div class="find"><div><input type="text" id="q" autocomplete="off" placeholder="77840 or Holleman & Texas"><div id="hits"></div></div><button id="qgo">Go</button></div>
-  <p id="msg" role="status" style="font-size:15px">Loading the streets…</p>
-  <div class="seg" role="radiogroup" aria-label="How you travel"><label><input type="radio" name="mode" id="walk" value="walk">Walk</label><label><input type="radio" name="mode" id="bike" value="bike">Bike</label><label><input type="radio" name="mode" id="drive" value="drive">Drive</label><label><input type="radio" name="mode" id="bus" value="bus">Bus</label></div>
-  <div class="verdict" id="verdict" aria-live="polite">…</div><p id="why"></p><p id="live"><i></i><span></span></p><p class="tip" id="tip"></p>
-  <div class="form">
-   <label>Weather<select id="wx"><option value="now">Today’s forecast</option><option value="hot">Hottest day of 2026 (Aug 22)</option><option value="july">Typical July day</option><option value="own">Set a temperature</option></select></label>
-   <label>Size<select id="size"><option value="0">Pint</option><option value="1">1.5-quart tub</option><option value="2">Ice cream bar</option></select></label>
-   <label id="ownl">Temperature outside (°F)<input type="number" id="own" min="0" max="125" inputmode="numeric"></label>
-   <label id="pacel">Your walking pace (min per mile)<input type="number" id="pace" min="10" max="45" inputmode="numeric"></label>
-   <label class="busf">Walking, home trip (min)<input type="number" id="bw" min="0" max="90" inputmode="numeric"></label>
-   <label class="busf">Waiting at the stop (min)<input type="number" id="ba" min="0" max="90" inputmode="numeric"></label>
-   <label class="busf">Riding (min)<input type="number" id="br" min="0" max="90" inputmode="numeric"></label>
-   <label class="check"><input type="checkbox" id="bag">Insulated bag</label>
-  </div>
- </div>
-</section>
-<section><h2 id="besth">When to go</h2><div id="bars"></div><div id="hours"></div><p id="barn" style="margin-top:8px"></p></section>
-<section class="near"><div><h2 id="sth">Stores near you</h2><ul class="st" id="stores"></ul></div>
-<div><div class="mapbox"><canvas id="map" aria-label="Map of streets, stores and the way home"></canvas><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div><div class="key" id="tkey" style="margin-top:10px"></div><p style="margin-top:6px">Tap the map to set your home there.</p></div></section>
+<div id="hello" aria-hidden="true"><span>Will it</span><span>make it</span><span>home?</span></div>
+<main><h1>Will it make it home? Ice cream and coffee in Bryan and College Station</h1>
+<div class="ends"><div><label for="q">Your home</label><input type="text" id="q" autocomplete="off" placeholder="ZIP or cross street"><div class="hits" id="hits"></div></div>
+<div><label for="store" id="stl">Buy it at</label><select id="store"></select></div>
+<button id="loc" type="button">Find me</button></div>
+<p id="msg" role="status">Loading the streets…</p>
+<fieldset class="food" id="food" aria-label="What you’re buying"></fieldset>
+<fieldset class="hold" id="hold"><legend>Carried</legend></fieldset>
+<fieldset class="how" id="how" aria-label="How you get home"></fieldset>
+<div id="mins">
+ <label data-m="walk bus">Walk<input type="number" id="pace" min="10" max="45" inputmode="numeric" aria-label="Walking pace, minutes per mile">min/mi<i></i></label>
+ <label>In shop<input type="number" id="sh" min="0" max="90" inputmode="numeric" aria-label="Time in the shop, minutes">min<i></i></label></div>
+<details id="more"><summary><span id="set"></span><b>Change</b></summary><div class="form">
+ <label>Weather<select id="wx"><option value="now">Live forecast</option><option value="hot">Hottest day of 2026 (Aug 22)</option><option value="july">Typical July day</option><option value="own">Set a temperature</option></select></label>
+ <label id="bdl">Bus timetable<select id="bday"><option value="auto">Today</option><option value="class">Class day (Mon–Thu)</option><option value="weekend">Weekend in term</option></select></label>
+ <label id="ownl">Temperature outside (°F)<input type="number" id="own" min="0" max="125" inputmode="numeric"></label></div></details>
+<div id="verdict" aria-live="polite">…</div>
+<div id="stage" hidden><canvas id="c" aria-hidden="true"></canvas><div id="hrs" aria-hidden="true"></div><div id="tag"></div></div>
+<div id="walk" hidden><span></span><input type="range" id="at" min="0" max="1" step="1" aria-label="When you leave home"><span></span></div>
+<p id="pick">Each bar is an hour. Drag the dot or tap a bar to pick when you leave.</p><div id="key"></div>
+<div class="say"><p id="why"></p><p id="tip"></p></div>
+<p id="next"></p><p id="live"><i></i><span></span></p>
+<div id="mapsec"><div class="mapbox"><canvas id="map" aria-label="Map of streets, shops and the way home"></canvas><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div><p id="mapn"></p></div>
+</main>
 <footer>
-<p>Melting times are estimates based on published lab tests, and brands vary. Check sidewalks and crossings before you walk a route.</p>
-<details><summary>About the data</summary><ul>
+<p>Melting and cooling times are estimates, and brands vary. Shop hours are not checked. Check sidewalks and crossings before you walk a route.</p>
+<details><summary>Where the numbers come from</summary><ul>
 <li>Weather: <a href="https://www.weather.gov/documentation/services-web-api">National Weather Service</a> hourly forecast for College Station, loaded live. Past days: <a href="https://registry.opendata.aws/noaa-ghcnh/">NOAA</a> records from Easterwood Field.</li>
-<li>Stores and streets: <a href="https://overturemaps.org/">Overture Maps</a>, December 2026 (streets © OpenStreetMap contributors). Store hours are not checked.</li>
-<li>Melting: fitted to lab tests from the University of Wisconsin–Madison and checked against a 2023 study in <i>Foods</i>.</li>
+<li>Shops and streets: <a href="https://overturemaps.org/">Overture Maps</a>, December 2026 (streets © OpenStreetMap contributors). Ice cream comes from 21 grocery stores, coffee from 46 coffee shops.</li>
+<li>Buses: published timetables of <a href="https://transport.tamu.edu/">Texas A&amp;M Aggie Spirit</a> (November 28, 2026 to May 11, 2027) and <a href="https://www.btd.org/">Brazos Transit District</a>. Not live: late buses, fares and who may ride are not checked.</li>
+<li>Ice cream: fitted to lab tests from the University of Wisconsin–Madison and checked against a 2023 study in <i>Foods</i>.</li>
+<li>Coffee: a simple heat estimate for a 16 oz cup, not checked against a test. “Still hot” means 140°F or more, close to the temperature <a href="https://pubmed.ncbi.nlm.nih.gov/18226454/">people prefer to drink it at</a>.</li>
+<li>In your hand: a rough figure from <a href="https://cockeyed.com/science/beer_cozy/beer_cozy.html">one home test with a can</a>. Direct sun is not included.</li>
 <li>Your location stays on this device and is not saved.</li>
 <li><a href="https://github.com/croissantkeeper/ice-cream-today/blob/main/docs/how-it-works.md">Full method, sources and limits on GitHub</a></li></ul></details>
-<details><summary>Use your own melt test</summary><p>Leave ice cream of the size selected above in the shade, with no insulated bag, and time how long it takes to turn to soup.</p>
+<details class="test" id="test"><summary>Use your own melt test</summary><p style="border:0">Leave the ice cream you picked above in the shade, with no insulated bag, and time how long it takes to turn to soup.</p>
 <div class="form"><label>Air temperature (°F)<input type="number" id="ct" min="40" max="130" inputmode="decimal"></label><label>Minutes until soup<input type="number" id="cm" min="3" max="600" inputmode="decimal"></label></div>
-<div class="row" style="margin-top:12px"><button class="go" id="cal">Use my result</button><button id="uncal">Back to the estimate</button></div><p id="cnote" role="status" style="margin-top:8px"></p></details>
+<button id="cal">Use my result</button><button id="uncal">Back to the estimate</button><p id="cnote" role="status" style="border:0;padding-top:4px"></p></details>
 </footer>
-
 <script type="module">
-import{LIM,SIZES,state,rate,graph,COST,search,melt,cone}from'./core.js';
-const $=i=>document.getElementById(i),NAMES=['still hard','a bit soft','half melted','soup'],COL=['--s0','--s1','--s2','--s3'],TZ='America/Chicago';
-const S={at:null,zip:'77840',label:'',mode:'walk',store:-1,wx:'now',own:95,size:0,bag:false,pace:20,bw:6,ba:10,br:12,k:[1,1,1],ct:'',cm:'',slot:0,z:1};
-let D,g,fc=null,fcErr=false,R={},slots=[],V;
+import{LIM,SIZES,state,rate,graph,COST,search,carry,FOOD,HOTC,toF}from'./core.js';import{day as busDay,ride,finish,REACH}from'./bus.js';
+const $=i=>document.getElementById(i),TZ='America/Chicago',COL={hot:['#e8743b','#f4a55f','#f2d3a8','#a9c6e8'],ice:['#4f86d9','#8ab4ee','#f3a3ae','#d8b9b4']};
+const HOLD={hand:'In hand',bag:'In a bag',cool:'Insulated bag'},MODE={walk:'Walk',bike:'Bike',drive:'Drive',bus:'Bus'},DEF={pace:20,sh0:15,sh1:5};
+const S={at:null,zip:'77840',mode:'walk',store:-1,wx:'now',own:95,bday:'auto',food:'',hold:{},...DEF,k:[1,1,1],ct:'',cm:'',slot:-1,z:1};
+let D,g,fc=null,slots=[],V,scene=null,view=null,C={};
 const KX=111320*Math.cos(30.63*Math.PI/180),KY=110860,X=k=>D.nodes[2*k],Y=k=>D.nodes[2*k+1];
 const near=(x,y)=>{let b=0,m=Infinity;for(let k=0;k<g.n;k++){const q=(X(k)-x)**2+(Y(k)-y)**2;if(q<m){m=q;b=k}}return[b,Math.sqrt(m)]};
-const hm=m=>{const t=((Math.round(m)%1440)+1440)%1440,h=t/60|0;return(h%12||12)+':'+String(t%60).padStart(2,'0')+(h<12?' am':' pm')},hr=m=>{const h=(Math.round(m/60)+24)%24;return(h%12||12)+(h<12?'a':'p')};
+const hm=m=>{const t=((Math.round(m)%1440)+1440)%1440,h=t/60|0;return(h%12||12)+':'+String(t%60).padStart(2,'0')+(h<12?' am':' pm')},hr=m=>{const h=Math.floor(m/60)%24;return(h%12||12)+(h<12?'a':'p')},at=m=>hm(m)+(m>=1440?' tomorrow':'');
 // Minutes count from local midnight of the first day shown
 const list=()=>S.wx==='now'?fc.t:S.wx==='own'?Array(48).fill(+S.own):D.days[S.wx].concat(D.days[S.wx]);
 const temp=m=>{const a=list(),x=Math.max(0,Math.min(m/60-(S.wx==='now'?fc.h0:0),a.length-1)),i=Math.floor(x);return a[i]+((a[i+1]??a[i])-a[i])*(x-i)};
 const localNow=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),v=t=>+p.find(q=>q.type===t).value;return v('hour')*60+v('minute')};
-function makeSlots(){const live=S.wx==='now'||S.wx==='own';let a=live?localNow():420,o=[];if(live&&a>=420&&a<=1290){o.push(a);a=Math.ceil((a+1)/60)*60}else if(live&&a>1290)a=1860;else a=Math.max(a,420);
- for(;o.length<15&&a<(live?2880:1320);a+=60){const h=(a/60|0)%24;if(h>=7&&h<=21)o.push(a)}slots=o;S.slot=Math.min(S.slot,o.length-1)}
-const dist=(i,k)=>{const m=S.mode==='drive'?'drive':'walk';R[m]??=[];R[m][i]??=search(g,D.stores[i].k,COST[m]);return R[m][i].d[k]};
-// Minutes one way between home node k and store i
-const mins=(i,k)=>{if(S.mode==='bus')return S.bw+S.ba+S.br;const d=dist(i,k);return S.mode==='drive'?d+3:(d+D.stores[i].d)/(S.mode==='bike'?241:1609.3/S.pace)};
-function home(m,out,slot){const t=slots[slot]+out+15,day=t%1440>540&&t%1440<1140,o={size:S.size,bag:S.bag,k:S.k[S.size]};
- const hot=(x,F)=>{const s=F+(day?30:0);return 75+(s-75)*Math.exp(-x/6)};
- const segs=S.mode==='drive'?[[Math.max(m-1.5,0),hot],[1.5]]:S.mode==='bus'?[[S.bw/2],[S.ba],[S.br,()=>75],[S.bw/2]]:[[m]];return{...melt(segs,t,temp,o),t}}
-const rank=k=>D.stores.map((s,i)=>({i,m:mins(i,k),d:dist(i,k)})).filter(q=>q.m<Infinity).sort((a,b)=>S.mode==='bus'?a.d-b.d:a.m-b.m);
+const live=()=>S.wx==='now'||S.wx==='own';
+function makeSlots(){let a=live()?localNow():420,o=[];if(live()&&a>=420&&a<=1290){o.push(a);a=Math.ceil((a+1)/60)*60}else if(live()&&a>1290)a=1860;else a=Math.max(a,420);
+ for(;o.length<15&&a<(live()?2880:1320);a+=60){const h=(a/60|0)%24;if(h>=7&&h<=21)o.push(a)}const d=o.filter(t=>t<1440);slots=d.length>5?d:o}
+const food=()=>FOOD[S.food],shops=()=>food().shop?D.coffee:D.stores,shop=()=>food().shop?S.sh1:S.sh0;
+const holds=()=>S.mode==='walk'||S.mode==='bus'?['hand','bag','cool']:['bag','cool'],hold=(m=S.mode)=>{const h=S.hold[S.food]||(food().shop?'hand':'bag');return h==='hand'&&(m==='bike'||m==='drive')?'bag':h};
+const rm=m=>m==='drive'?'drive':'walk',memo=(k,f)=>C[k]??=f();
+// One search from home reaches every shop; one search from all shops gives every home its nearest
+const reach=m=>{const k='h'+rm(m);if(C[k+'at']!==S.at){C[k+'at']=S.at;C[k]=search(g,S.at,COST[rm(m)])}return C[k]};
+const nearest=m=>memo('n'+rm(m)+(food().shop||0),()=>search(g,shops().map(s=>[s.k,m==='drive'?0:s.d]),COST[rm(m)]).d);
+const mins=(m,d)=>m==='drive'?d+3:d/(m==='bike'?241:1609.3/S.pace);
+const rank=m=>{const r=reach(m).d;return shops().map((s,i)=>{const d=r[s.k]+(m==='drive'?0:s.d);return{i,d,m:mins(m,d)}}).filter(q=>q.d<Infinity).sort((a,b)=>a.d-b.d)};
+function home(mo,m,t0){const t=t0+m+shop(),day=t%1440>540&&t%1440<1140;
+ const hot=(x,F)=>75+(F+(day?30:0)-75)*Math.exp(-x/6);
+ const segs=mo==='drive'?[[Math.max(m-1.5,0),hot],[1.5]]:[[m]],f=food();return{...carry(f,segs,t,temp,{hold:hold(mo),k:f.ice?S.k[SIZES.indexOf(f.ice)]:1}),t}}
+// Buses. Today's date in Texas, moved on by whole days
+let B=null,busErr=false;const dateAt=n=>{const[y,m,d]=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date()).split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10).replaceAll('-','')};
+const kind=()=>S.bday!=='auto'?S.bday:live()?'auto':'class',busDate=t=>kind()==='auto'?dateAt(t/1440|0):B[kind()],timetable=d=>memo('day'+d,()=>busDay(B,d));
+// Shops a bus can reach, and for the chosen one the trip there and back for each hour
+function buses(){const pace=1609.3/S.pace,d=reach('walk').d,foot=(rank('walk')[0]?.d??Infinity)/pace,home=B.stops.map((s,i)=>[i,d[s[3]]+s[4]]).filter(s=>s[1]<=REACH),nearS=B.near[food().shop?'coffee':'stores'],go=slots.map(t=>{const o=t-t%1440;return home.length?ride(B,timetable(busDate(t)),home,t-o,pace):null});
+ const outs=(i,j)=>go[j]&&nearS[i].length?finish(go[j],nearS[i],pace):null;
+ const r=nearS.map((_,i)=>{const a=slots.map((t,j)=>outs(i,j)).map((o,j)=>o&&o.at-slots[j]%1440).filter(v=>v!==null).sort((x,y)=>x-y);const m=a.length?a[a.length>>1]:Infinity,s=shops()[i];return{i,n:a.length,d:m,far:a.length*2<slots.length?2:(d[s.k]+s.d)/pace<m+3||m>foot+10?1:0}}).filter(q=>q.n).sort((a,b)=>a.far-b.far||a.d-b.d); // first, shops where the bus beats walking and which aren't far longer than walking to the nearest one
+ const q=r.find(q=>q.i===S.store)||r[0],run=slots.some(t=>timetable(busDate(t)).c.length);if(!q)return{none:!run?'day':home.length?'far':'stop',legs:slots.map(()=>null),r:[]};
+ const legs=slots.map((t,j)=>{const out=outs(q.i,j);if(!out)return null;const o=t-t%1440,ready=out.at+shop(),back=finish(ride(B,timetable(busDate(t)),nearS[q.i],ready,pace),home,pace);if(!back)return null;
+  // Wait inside the shop and buy just before leaving for the stop
+  const w=l=>l.walk/pace,leave=Math.max(ready,back.legs[0].dep-w(back.legs[0])-2),segs=[];let x=leave;back.legs.forEach(l=>{segs.push([l.dep-x],[l.arr-l.dep,()=>75]);x=l.arr});segs.push([back.at-x]);const D0=timetable(busDate(t)).c;back.legs.forEach(l=>{const h=D0.filter(c=>c[4]===l.id&&c[0]>=l.dep&&c[1]<=l.arr);l.stops=[l.from,...h.map(c=>c[3])]});return{out,back,leave:leave+o,o,segs}});
+ return{...q,r,legs}}
+const NONE={s:4,v:0,h:.03,min:0,soup:null,t:0};
+const res=(k,w,i)=>{if(k!=='bus')return home(k,w.m,slots[i]);const l=w.legs[i],f=food();return l?{...carry(f,l.segs,l.leave,temp,{hold:hold('bus'),k:f.ice?S.k[SIZES.indexOf(f.ice)]:1}),t:l.leave}:NONE};
 // Fold a ZIP's homes to whole minutes so every hour of the day is quick to work out
-function zipMins(){const z=D.zips.indexOf(S.zip),b=new Map;for(const[k,w,q]of D.homes)if(q===z){let m=Infinity;for(let i=0;i<D.stores.length;i++)m=Math.min(m,mins(i,k));m=Math.round(m);if(m<1e4)b.set(m,(b.get(m)||0)+w)}return[...b].sort((a,b)=>a[0]-b[0])}
-function zipAt(b,s){const n=[0,0,0,0];let w=0;for(const[m,q]of b){n[state(home(m,m,s).f)]+=q;w+=q}let c=0;const mid=b.find(([,q])=>(c+=q)>=w/2);return{n:n.map(v=>v/w),mid:home(mid[0],mid[0],s),m:mid[0]}}
-const at=m=>hm(m)+(m>=1440?' tomorrow':'');
-const addr=s=>s.a.split(/ (?:Ste|Suite|College Station|Bryan)\b/)[0];
-const share=v=>{const n=Math.round(v*100);return n>99?(v>1-1e-9?'every':'nearly every')+' home can get it back hard or only a bit soft.':n<1?(v<1e-9?'no':'almost no')+' home can get it back better than half melted.':`${n}% of homes can get it back hard or only a bit soft; in the other ${100-n}% it would be half melted or worse.`};
-const HEAD=['Yes, go!','Go, but it’ll be soft','Not a great idea','No. It’ll be soup'];
-const around=()=>{const z=D.zips.indexOf(S.zip),q=D.homes.filter(v=>v[2]===z),x=q.reduce((a,v)=>a+X(v[0]),0)/q.length,y=q.reduce((a,v)=>a+Y(v[0]),0)/q.length;return D.stores.map((s,i)=>({i,d:Math.hypot(s.x-x,s.y-y)})).sort((a,b)=>a.d-b.d).slice(0,6)};
-function draw(){if(!D)return;makeSlots();for(const m of['walk','bike','drive','bus'])$(m).checked=S.mode===m;for(const i of['wx','size','own','pace','bw','ba','br','ct','cm'])if(document.activeElement!==$(i))$(i).value=S[i];$('bag').checked=S.bag;
- $('ownl').hidden=S.wx!=='own';$('pacel').hidden=S.mode!=='walk';document.querySelectorAll('.busf').forEach(e=>e.hidden=S.mode!=='bus');
- const now=S.slot===0&&(S.wx==='now'||S.wx==='own')&&slots[0]===localNow(),when=(now?'now':`at ${hm(slots[S.slot])}${slots[S.slot]>=1440?' tomorrow':''}`);let F=[],f,rk=null,zb=null;
- if(S.at!==null){rk=rank(S.at);if(!rk.some(q=>q.i===S.store))S.store=-1;const q=S.store<0?rk[0]:rk.find(q=>q.i===S.store);F=slots.map((_,s)=>home(q.m,q.m,s));const h=F[S.slot];f=h.f;const st=state(f),s=D.stores[q.i],m=Math.round(h.min);
-  const long=S.mode==='walk'&&m>45;$('verdict').textContent=long&&st<2?'It survives. It’s a long walk':HEAD[st];
-  $('why').textContent=`Leave ${when}. The trip home from ${s.c}${s.a?` (${addr(s)})`:''} takes ${m} min${S.mode==='bus'?'':S.mode==='drive'?', parking included':`, ${(dist(q.i,S.at)/1609.3).toFixed(1)} mi`}, at about ${Math.round(temp(h.t))}°F. You’re back around ${hm(h.t+h.min)}, and it’s ${NAMES[st]}.`+(h.soup!==null?` It turns to soup ${Math.max(1,Math.round(h.min-h.soup))} min before home.`:'');
-  let tip='';if(st>1){if(!S.bag){S.bag=true;const b=state(home(q.m,q.m,S.slot).f);S.bag=false;if(b<st)tip=`An insulated bag would keep it ${NAMES[b]}.`}const b=F.reduce((a,c,i)=>c.f<F[a].f-.02?i:a,0);if(state(F[b].f)<st)tip+=` Or go at ${at(slots[b])}: it’d be ${NAMES[state(F[b].f)]}.`}$('tip').textContent=tip.replace(/^ Or go/,'Go')}
- else if(S.mode==='bus'){$('verdict').textContent='Where do you live?';$('why').textContent='Bus times differ from home to home. Use your location, a cross street or the map.';$('tip').textContent='';f=0}
- else{zb=zipMins();const a=slots.map((_,s)=>zipAt(zb,s)),z=a[S.slot],ok=z.n[0]+z.n[1];F=a.map(q=>({...q.mid,ok:q.n[0]+q.n[1]}));f=z.mid.f;
-  $('verdict').textContent=ok>.85?'Yes, for most homes':ok>.5?'Depends where you live':'Not a great idea';
-  $('why').textContent=`Leave ${when} in ${S.zip}, about ${Math.round(temp(z.mid.t))}°F on the way home: ${share(ok)} The middle home is ${z.m} min from its nearest store.`;$('tip').textContent='Find your location or type a cross street for your own answer.'}
+function zipMins(mo){const z=D.zips.indexOf(S.zip),n=nearest(mo),b=new Map;for(const[k,w,q]of D.homes)if(q===z&&n[k]<Infinity){const m=Math.round(mins(mo,n[k]));b.set(m,(b.get(m)||0)+w)}return[...b].sort((a,b)=>a[0]-b[0])}
+const middle=b=>{const w=b.reduce((a,q)=>a+q[1],0);let c=0;return b.find(([,q])=>(c+=q)>=w/2)[0]};
+const okShare=(b,mo,t)=>{let n=0,w=0;for(const[m,q]of b){if(home(mo,m,t).s<2)n+=q;w+=q}return n/w};
+const addr=s=>s.a.split(/,? (?:Ste|Suite|College Station|Bryan)\b/)[0];
+const share=v=>{const n=Math.round(v*100),w=food().w;return n>99?`${v>1-1e-9?'every':'nearly every'} home gets it back ${w[0]} or ${w[1]}`:n<1?`${v<1e-9?'no':'almost no'} home gets it back better than ${w[2]}`:`${n}% of homes get it back ${w[0]} or ${w[1]}`};
+const word=(f,h)=>f.w[h.s]+(f.w===FOOD.hot.w?` (${Math.round(toF(h.v))}°F)`:'');
+function draw(){if(!D)return;makeSlots();if(!S.food)S.food='pint';const f=food(),zipv=S.at===null,ice=f!==FOOD.hot;
+ if(S.slot>=slots.length)S.slot=-1;for(const i of['wx','own','pace','bday','ct','cm'])if(document.activeElement!==$(i))$(i).value=S[i];if(document.activeElement!==$('sh'))$('sh').value=shop();
+ document.querySelectorAll('#mins label').forEach(l=>{const i=l.querySelector('input').id,k=i==='sh'?'sh'+(f.shop||0):i;l.hidden=!!l.dataset.m&&!l.dataset.m.split(' ').includes(S.mode);l.querySelector('i').textContent=S[k]===DEF[k]?'default':''});
+ $('bdl').hidden=S.mode!=='bus';$('bday').options[0].textContent=live()?'Today':'Class day';$('ownl').hidden=S.wx!=='own';document.querySelectorAll('[name=food]').forEach(e=>e.checked=e.value===S.food);document.querySelectorAll('[name=mode]').forEach(e=>e.checked=e.value===S.mode);
+ document.querySelectorAll('[name=hold]').forEach(e=>{e.parentNode.hidden=!holds().includes(e.value);e.checked=e.value===hold()});$('test').hidden=!f.ice;
+ // What each way home looks like
+ const way=mo=>{if(zipv){if(mo==='bus')return null;const b=memo(['z',mo,S.zip,f.shop,S.pace].join(),()=>zipMins(mo));return b.length?{m:middle(b),b}:null}const r=rank(mo);if(!r.length)return null;if(mo==='bus')return B?memo(['b',S.at,f.shop,S.store,S.pace,shop(),slots[0],slots.length,kind(),dateAt(0)].join(),buses):null;const q=r.find(q=>q.i===S.store)||r[0];return{...q,r}};
+ const W=Object.fromEntries(Object.keys(MODE).map(k=>[k,way(k)])),me=W[S.mode];
+ const all=mo=>W[mo]?slots.map((t,i)=>res(mo,W[mo],i)):[],R=me?all(S.mode):[];
+ const best=r=>r.reduce((a,h,i)=>h.s<r[a].s?i:a,0),b=R.length?best(R):0,rec=!R.length||R[0].s<2?0:b,sel=S.slot<0?rec:S.slot,t0=slots[sel],now=live()&&sel===0&&t0===localNow(),when=now?'now':'at '+at(t0),cl=COL[ice?'ice':'hot'];
+ $('set').textContent=(S.wx==='now'?'Live forecast':S.wx==='own'?'Set by you':$('wx').selectedOptions[0].textContent)+` · ${Math.round(temp(t0))}°F ${when}`+(S.mode==='bus'&&kind()!=='auto'?kind()==='class'?' · class-day buses':' · weekend buses':'');
+ for(const k in MODE){const e=$('how').querySelector(`[value=${k}]`).parentNode.querySelector('small'),w=W[k],h=w&&res(k,w,sel);e.innerHTML=!w?(k!=='bus'?'no route':zipv?'set your home':busErr?'not loaded':'loading…'):h===NONE?'no bus':`<i style="background:${cl[h.s]}"></i>${Math.round(h.min)} min`}
+ {const o=zipv?[]:me?.r||rank(S.mode),e=$('store');if(!o.length&&!zipv)e.innerHTML='';$('stl').textContent=f.shop?'Coffee from':'Ice cream from';e.disabled=zipv||!o.length;e.innerHTML=zipv?`<option>Nearest ${f.shop?'coffee shop':'store'} to each home</option>`:!o.length?'<option>No shop by bus</option>':o.slice(0,8).concat(o.slice(8).filter(q=>q.i===S.store)).map((q,j)=>{const s=shops()[q.i];return`<option value="${q.i}">${s.c}${s.a?', '+addr(s):''}${j?'':S.mode==='bus'?' (best by bus)':' (nearest)'}</option>`}).join('');if(me&&!zipv&&o.length)e.value=me.i}
+ $('stage').hidden=!scene||!me;$('walk').hidden=$('pick').hidden=!me;
+ if(!me){$('next').textContent='';const bl=S.mode==='bus'&&!zipv;$('verdict').textContent=bl?(busErr?'No timetable':'Checking buses…'):S.mode==='bus'?'Where do you live?':'No route found';$('why').textContent=bl?(busErr?'The bus timetable didn’t load. Refresh to try again.':''):S.mode==='bus'?'Bus trips differ from home to home. Type a cross street, use “Find me” or tap the map.':'Try another home or another way to travel.';$('tip').textContent=$('key').textContent='';map(null,W);save();return}
+ const h=R[sel],m=Math.round(h.min),others=['walk','bike','drive','bus'].filter(k=>k!==S.mode&&W[k]&&res(k,W[k],sel).s<Math.min(h.s,2)),long=S.mode==='walk'&&m>45;
+ let v,tip='';
+ if(R[sel].s<2&&sel===rec)v=long?'It survives. It’s a long walk':sel===0&&live()&&now?(h.s?`Go now. It’ll be ${f.w[1]}`:'Go now'):sel===0&&!R.some(q=>q.s>1)?(h.s?`Any time. It’ll be ${f.w[1]}`:'Any time works'):`Go ${sel===0&&!live()?'by':'at'} ${at(t0)}`;
+ else v=h.s<2?(h.s?`It’ll be ${f.w[1]}`:`${ice?'Still good':'Still hot'} at ${at(t0)}`):S.slot<0?(others.length?`${MODE[['walk','drive','bike','bus'].find(k=>others.includes(k))]} instead`:'Not today'):`It’ll be ${f.w[h.s]}`;
+ if(h===NONE){const day=kind()==='auto'?(t0>=1440?'tomorrow':'today'):kind()==='class'?'on class days':'on weekends',idle=!timetable(busDate(t0)).c.length;$('verdict').textContent=idle?`No buses ${day}`:me.none==='stop'?'No stop near home':me.none?'No useful bus':'No bus at that time';
+  $('why').textContent=idle?`Neither Aggie Spirit nor Brazos Transit has a trip in its timetable ${day}.`:me.none==='stop'?'There is no stop within about 0.6 miles of your home.':me.none?`No bus gets you to a ${f.shop?'coffee shop':'store'} and back.`:`Leaving ${when}, you couldn’t get there and back by bus.`;
+  $('tip').innerHTML=(b!==sel&&R[b]!==NONE?`At ${at(slots[b])} there is one. `:'')+(kind()==='auto'&&(idle||me.none)?'<button type="button" id="cls">See a class day instead</button>':'')}
+ else if(zipv){const q=okShare(me.b,S.mode,t0);$('verdict').textContent=q>.85?`Yes, for most homes ${now?'now':'at '+at(t0)}`:q>.5?'Depends where you live':v==='Go now'||v==='Any time works'?'Depends where you live':v;
+  $('why').textContent=`${MODE[S.mode]==='Bike'?'Biking':MODE[S.mode]==='Drive'?'Driving':'Walking'} home in ${S.zip}, leaving ${when}: ${share(q)}. The middle home is ${m} min from its nearest ${f.shop?'coffee shop':'store'}.`;tip='Use “Find me” or type a cross street for your own answer.'}
+ else{const s=shops()[me.i];if(S.mode==='bus'&&S.slot<0){const q=(reach('walk').d[s.k]+s.d)/1609.3*S.pace;if(q<=m&&home('walk',q,t0).s<=Math.min(h.s,1))v='Just walk'}$('verdict').textContent=v;
+  const l=S.mode==='bus'&&me.legs[sel],wk=l&&reach('walk').d[s.k]+s.d,wm=wk/1609.3*S.pace;$('why').textContent=l?`Leave ${when} and the bus gets you to ${s.c} by ${hm(l.o+l.out.at)}. Buy it just before you leave the shop at ${hm(l.leave)}: the ${m} min trip home is at about ${Math.round(temp(h.t))}°F outside. Home by ${hm(h.t+h.min)}, ${word(f,h)}.`+(wm<=m?` Walking home would take ${Math.round(wm)} min, so the bus doesn’t save time.`:''):`Leave ${when}, spend ${shop()} min in the shop, and the ${m} min trip home from ${s.c}${S.mode==='drive'?', parking included,':` (${(me.d/1609.3).toFixed(1)} mi)`} is at about ${Math.round(temp(h.t))}°F. Home by ${hm(h.t+h.min)}, ${word(f,h)}.`+(h.soup!==null?` It turns to soup ${Math.max(1,Math.round(h.min-h.soup))} min before the door.`:'');
+  if(sel&&R[0].s>h.s&&R[0]!==NONE&&S.slot<0)tip+=`Leaving ${live()&&slots[0]===localNow()?'now':'at '+at(slots[0])}, it’d be ${word(f,R[0])}. `;
+  if(hold()==='hand'&&!f.grip)tip+='You’d be holding the stick, so your hand hardly matters. ';
+  else if(hold()==='hand'){const o=S.hold[S.food];S.hold[S.food]='bag';const x=res(S.mode,me,sel);S.hold[S.food]=o;if(x.s<h.s)tip+=`Your hand ${ice?'melts it faster':'cools it faster'}: in a bag it’d be ${word(f,x)}. `}
+  if(h.s>1){if(hold()!=='cool'){const o=S.hold[S.food];S.hold[S.food]='cool';const x=res(S.mode,me,sel);S.hold[S.food]=o;if(x.s<2)tip+=`An insulated bag would keep it ${word(f,x)}. `}
+   if(others.length)tip+=`${others.map((k,i)=>({walk:'walking',bike:'biking',drive:'driving',bus:'the bus'})[k]).join(' or ').replace(/^./,c=>c.toUpperCase())} would get it home in better shape. `;if(sel!==b&&R[b].s<h.s)tip+=`At ${at(slots[b])} it’d be ${word(f,R[b])}. `}}
+ if(h!==NONE)$('tip').textContent=tip.trim();
+ {const l=S.mode==='bus'&&!zipv&&me.legs[sel],line=(n,q)=>`<span>${n}</span>`+q.legs.reduce((a,x)=>{const p=a.at(-1);p&&p.route===x.route&&p.to===x.from?a[a.length-1]={...p,to:x.to,arr:x.arr}:a.push(x);return a},[]).map(x=>{const[a,c,op]=B.routes[x.route];return`<b class="ln" title="${op}" style="--l:${c}">${op==='Aggie Spirit'?'A&amp;M ':''}${a}</b><span>${B.stops[x.from][0]} ${hm(x.dep)} → ${B.stops[x.to][0]} ${hm(x.arr)}</span>`}).join('');$('next').innerHTML=l?`<div>${line('There',l.out)}</div><div>${line('Home',l.back)}</div>`:''}
  {const L=S.wx==='now';$('live').className=L?'on':'';$('live').lastElementChild.textContent=L?`Live forecast from the National Weather Service, issued ${fc.up}`:S.wx==='own'?'Using the temperature you set, not the live forecast':S.wx==='hot'?'Measured by NOAA at Easterwood Field on August 22, 2026':'Typical (median) July 2026 day, from NOAA records at Easterwood Field'}
- $('cone').innerHTML=cone(f);const mx=Math.max(...slots.map(temp)),mn=Math.min(...slots.map(temp));
- $('bars').innerHTML=slots.map((t,i)=>`<button data-i="${i}" class="${i===S.slot?'on':''}" style="height:${30+(temp(t)-mn)/Math.max(mx-mn,8)*66}%;background:var(${F[i]?COL[state(F[i].f)]:'--none'})" aria-label="${hm(t)}, ${Math.round(temp(t))}°F${F[i]?', '+NAMES[state(F[i].f)]:''}"></button>`).join('');
- $('hours').innerHTML=slots.map(t=>`<span>${hr(Math.floor(t/60)*60)}<br>${Math.round(temp(t))}°</span>`).join('');
- const gr=F.map(q=>state(q.f)),lo=Math.min(...gr);$('besth').textContent=!F.length?'When to go':gr.every(v=>v===lo)?`Any time works the same: ${NAMES[lo]}`:lo>1?'No good hour, but some are worse':`Best at ${slots.filter((_,i)=>gr[i]===lo).slice(0,3).map(at).join(', ')}`;
- $('barn').textContent='Tap a bar to pick when you leave home. Taller bars are hotter; colors show the ice cream when you get home'+(S.at===null&&F.length?', for the middle home in the ZIP code.':'.');
- const sl=rk||[];$('sth').textContent=rk?'Stores near you':`Stores around ${S.zip}`;$('stores').innerHTML=(rk?sl.slice(0,6):around()).map(q=>{const s=D.stores[q.i],h=rk&&home(q.m,q.m,S.slot);return`<li><button data-i="${q.i}" aria-pressed="${!!rk&&q.i===(S.store<0?rk[0].i:S.store)}" ${rk?'':'disabled'}><b style="background:var(${h?COL[state(h.f)]:'--none'})"></b><span>${s.c}<small>${addr(s)}</small></span><span>${h?Math.round(h.min)+' min':''}</span></button></li>`}).join('');
- $('tkey').innerHTML=NAMES.map((n,i)=>`<span><b style="background:var(${COL[i]})"></b>${n[0].toUpperCase()+n.slice(1)}</span>`).join('');
- const r=rate(100,{size:S.size,k:S.k[S.size]});$('cnote').textContent=(S.k[S.size]===1?'Estimate':'Your result')+`: soup in about ${Math.round(LIM[2]/r)} min at 100°F in the shade, no insulated bag.`;
- map(rk);try{const{at,label,slot,store,z,...keep}=S;localStorage.icetoday2=JSON.stringify(keep)}catch{}}
-const cv=$('map'),cx=cv.getContext('2d'),tone=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
-function map(rk){const w=cv.clientWidth,h=Math.round(Math.min(w*.85,560)),d=devicePixelRatio||1;cv.style.height=h+'px';cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
- const s=rk&&(S.store<0?rk[0].i:S.store),path=[];if(rk&&S.mode!=='bus'){const p=R[S.mode==='drive'?'drive':'walk'][s].prev;for(let k=S.at;k>=0;k=p[k])path.push(k)}
- let x0=5500,x1=30500,y0=5000,y1=28000;if(rk){const q=[...path,S.at,D.stores[s].k];x0=Math.min(...q.map(X));x1=Math.max(...q.map(X));y0=Math.min(...q.map(Y));y1=Math.max(...q.map(Y))}else{const z=D.zips.indexOf(S.zip),q=D.homes.filter(v=>v[2]===z).map(v=>v[0]);x0=Math.min(...q.map(X));x1=Math.max(...q.map(X));y0=Math.min(...q.map(Y));y1=Math.max(...q.map(Y))}
- const k=Math.min((w-70)/Math.max(x1-x0,500),(h-70)/Math.max(y1-y0,500))*S.z,ox=w/2-(x0+x1)/2*k,oy=h/2+(y0+y1)/2*k,px=n=>X(n)*k+ox,py=n=>oy-Y(n)*k;V={k,ox,oy};
- const ink=tone('--ink'),road=tone('--none');cx.lineCap=cx.lineJoin='round';
- for(const[lo,hi,lw]of[[6,7,.7],[4,5,1.4],[0,3,3]]){if(lo===6&&k<.05)continue;cx.beginPath();for(let i=0;i<D.edges.length;i+=4){const c=D.edges[i+3];if(c<lo||c>hi)continue;const a=px(D.edges[i]),b=py(D.edges[i]),e=px(D.edges[i+1]),f=py(D.edges[i+1]);if((a<0&&e<0)||(a>w&&e>w)||(b<0&&f<0)||(b>h&&f>h))continue;cx.moveTo(a,b);cx.lineTo(e,f)}cx.strokeStyle=road;cx.lineWidth=lw;cx.stroke()}
- const css=getComputedStyle(document.documentElement);
- if(!rk&&S.mode!=='bus'){const z=D.zips.indexOf(S.zip);for(const[n,,q]of D.homes)if(q===z){let m=Infinity;for(let i=0;i<D.stores.length;i++)m=Math.min(m,mins(i,n));if(m===Infinity)continue;cx.beginPath();cx.arc(px(n),py(n),4,0,7);cx.fillStyle=css.getPropertyValue(COL[state(home(m,m,S.slot).f)]);cx.fill();cx.lineWidth=1;cx.strokeStyle=ink;cx.stroke()}}
- if(path.length){for(const[c,lw]of[[ink,9],['#e79bb0',5]]){cx.beginPath();path.forEach((n,i)=>i?cx.lineTo(px(n),py(n)):cx.moveTo(px(n),py(n)));cx.strokeStyle=c;cx.lineWidth=lw;cx.stroke()}}
- cx.font='600 14px system-ui';cx.textAlign='center';const used=[];const tag=(t,x,y)=>{if(used.some(([a,b])=>Math.abs(a-x)<80&&Math.abs(b-y)<17))return;used.push([x,y]);cx.lineWidth=4;cx.strokeStyle='#fbf6ee';cx.strokeText(t,x,y);cx.fillStyle='#35241f';cx.fillText(t,x,y)};
- const order=rk?[s,...D.stores.keys()].filter((v,i,a)=>a.indexOf(v)===i):[...D.stores.keys()];if(rk){const x=px(S.at),y=py(S.at);cx.beginPath();cx.arc(x,y,9,0,7);cx.fillStyle='#fff';cx.fill();cx.lineWidth=4;cx.strokeStyle='#35241f';cx.stroke();tag('Home',x,y+26)}
- for(const i of order){const x=D.stores[i].x*k+ox,y=oy-D.stores[i].y*k;if(x<0||x>w||y<0||y>h)continue;cx.beginPath();cx.roundRect(x-7,y-7,14,14,4);cx.fillStyle=i===s?'#a83a5b':'#fbf6ee';cx.fill();cx.lineWidth=2.5;cx.strokeStyle='#35241f';cx.stroke();tag(D.stores[i].c,Math.max(45,Math.min(w-45,x)),y-13)}}
-function setHome(k,label){S.at=k;S.store=-1;S.z=1;S.label=label;$('hits').textContent='';$('msg').textContent=label;draw()}
-function setZip(z){if(!D.zips.includes(z)){$('msg').textContent=`${z} isn’t covered. This page knows ${D.zips.join(', ')}.`;return}S.at=null;S.zip=z;S.z=1;$('hits').textContent='';$('msg').textContent=`Showing ZIP code ${z}.`;draw()}
+ $('key').innerHTML=f.w.map((w,i)=>`<span><i style="background:${cl[i]}"></i>${w[0].toUpperCase()+w.slice(1)}</span>`).join('');
+ const A=$('at'),n=slots.length;A.max=n-1;A.value=sel;A.setAttribute('aria-valuetext',`Leave ${at(t0)}: ${h===NONE?'no bus':word(f,h)}`);$('walk').firstElementChild.textContent=live()&&slots[0]===localNow()?'Now':hm(slots[0]);$('walk').lastElementChild.textContent=at(slots[n-1]);
+ view={food:S.food,ice,state:Math.min(h.s,3),f:f.ice?h.v:0,sel,vals:R.map(q=>q.h),colors:R.map(q=>cl[q.s]||'#dfe5ec'),after(){const e=$('tag'),w=$('stage').clientWidth,[x,y]=scene.at(sel),q=e.offsetWidth/2+4;e.style.transform=`translate(${Math.max(q,Math.min(w-q,x))-e.offsetWidth/2}px,${Math.max(0,y-e.offsetHeight-6)}px)`;
+  const pad=w<641?62:68,tx=Math.max(pad,Math.min(w-pad,scene.foot(sel)[0]));[...$('hrs').children].forEach((s,j)=>{const[a,c]=scene.foot(+s.dataset.i);s.style.opacity=Math.abs(a-tx)<(w<641?58:74)?0:1;s.style.transform=`translate(${a-s.offsetWidth/2}px,${c-$('stage').clientHeight+20}px)`})}};
+ $('hrs').innerHTML=slots.map((t,i)=>(slots.length-1-i)%2?'':`<span data-i="${i}">${hr(t)}</span>`).join('');$('tag').innerHTML=`<b>${now?'Now':at(t0)}</b> ${h===NONE?'no bus':f.w===FOOD.hot.w?Math.round(toF(h.v))+'°F':f.w[h.s]}`;scene?.set(view);map(me,W);save()}
+const save=()=>{try{const{at,slot,store,z,...keep}=S;localStorage.icetoday3=JSON.stringify(keep)}catch{}};
+const cv=$('map'),cx=cv.getContext('2d');let last=[null,{}];
+function map(me,W){last=[me,W];const w=cv.clientWidth,h=Math.round(Math.min(w*.8,440)),d=devicePixelRatio||1;if(!w)return;cv.style.height=h+'px';cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
+ const mine=S.at!==null,s=mine&&me?me.i:-1,path=[],list=shops(),bl=S.mode==='bus'&&me?.legs?.[view?.sel],bp=[];if(bl&&s>=0){bp.push([list[s].x,list[s].y]);bl.back.legs.forEach(l=>{const a=l.stops;a.forEach(j=>bp.push([B.stops[j][1],B.stops[j][2]]))});bp.push([X(S.at),Y(S.at)])}if(s>=0&&S.mode!=='bus'){const p=reach(S.mode).prev;for(let k=list[s].k;k>=0;k=p[k])path.push(k)}
+ const q=mine?[...path,S.at,...(s>=0?[list[s].k]:[])]:D.homes.filter(v=>v[2]===D.zips.indexOf(S.zip)).map(v=>v[0]);let x0=1/0,x1=-1/0,y0=1/0,y1=-1/0;for(const n of q){x0=Math.min(x0,X(n));x1=Math.max(x1,X(n));y0=Math.min(y0,Y(n));y1=Math.max(y1,Y(n))}for(const[a,b]of bp){x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)}
+ const k=Math.min((w-90)/Math.max(x1-x0,500),(h-90)/Math.max(y1-y0,500))*S.z,ox=w/2-(x0+x1)/2*k,oy=h/2+(y0+y1)/2*k,px=n=>X(n)*k+ox,py=n=>oy-Y(n)*k;V={k,ox,oy};cx.lineCap=cx.lineJoin='round';
+ for(const[lo,hi,lw]of[[6,7,.7],[4,5,1.4],[0,3,3]]){if(lo===6&&k<.05)continue;cx.beginPath();for(let i=0;i<D.edges.length;i+=4){const c=D.edges[i+3];if(c<lo||c>hi)continue;const a=px(D.edges[i]),b=py(D.edges[i]),e=px(D.edges[i+1]),f=py(D.edges[i+1]);if((a<0&&e<0)||(a>w&&e>w)||(b<0&&f<0)||(b>h&&f>h))continue;cx.moveTo(a,b);cx.lineTo(e,f)}cx.strokeStyle='#d6e2f0';cx.lineWidth=lw;cx.stroke()}
+ const cl=COL[food()===FOOD.hot?'hot':'ice'];
+ if(!mine&&S.mode!=='bus'&&slots.length&&view){const z=D.zips.indexOf(S.zip),n=nearest(S.mode),t=slots[view.sel]??slots[0];for(const[a,,q]of D.homes)if(q===z&&n[a]<Infinity){cx.beginPath();cx.arc(px(a),py(a),4,0,7);cx.fillStyle=cl[home(S.mode,mins(S.mode,n[a]),t).s];cx.fill();cx.lineWidth=1;cx.strokeStyle='#fff';cx.stroke()}}
+ if(bp.length)for(const[c,lw]of[['#fff',9],['#e8743b',5]]){cx.beginPath();bp.forEach(([x,y],i)=>cx[i?'lineTo':'moveTo'](x*k+ox,oy-y*k));cx.strokeStyle=c;cx.lineWidth=lw;cx.stroke()}
+ if(path.length)for(const[c,lw]of[['#fff',9],['#e8743b',5]]){cx.beginPath();path.forEach((n,i)=>i?cx.lineTo(px(n),py(n)):cx.moveTo(px(n),py(n)));cx.strokeStyle=c;cx.lineWidth=lw;cx.stroke()}
+ cx.font='600 13px system-ui';cx.textAlign='center';const used=[];const tag=(t,x,y)=>{const u=cx.measureText(t).width/2;x=Math.max(u+6,Math.min(w-u-6,x));if(used.some(([a,b,c])=>Math.abs(a-x)<u+c+6&&Math.abs(b-y)<17))return;used.push([x,y,u]);cx.lineWidth=4;cx.strokeStyle='#fff';cx.strokeText(t,x,y);cx.fillStyle='#2b3a4a';cx.fillText(t,x,y)};
+ if(mine){const x=px(S.at),y=py(S.at);cx.beginPath();cx.arc(x,y,9,0,7);cx.fillStyle='#fff';cx.fill();cx.lineWidth=4;cx.strokeStyle='#2b3a4a';cx.stroke();tag('Home',x,y+25)}
+ for(const i of[s,...list.keys()].filter((v,i,a)=>v>=0&&a.indexOf(v)===i)){const x=list[i].x*k+ox,y=oy-list[i].y*k;if(x<0||x>w||y<0||y>h)continue;cx.beginPath();cx.roundRect(x-7,y-7,14,14,5);cx.fillStyle=i===s?'#e8743b':'#4f86d9';cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();tag(list[i].c,x,y-12)}
+ $('mapn').textContent=mine?(bp.length?'The line joins the stops, not the exact streets. ':'')+'Tap the map to move your home.':`Each dot is a sample home in ${S.zip}. Tap the map to set yours.`}
+const reset=()=>{S.slot=-1};
+function setHome(k,label){S.at=k;S.store=-1;S.z=1;reset();$('hits').textContent='';$('msg').textContent=label;draw()}
+function setZip(z){if(!D.zips.includes(z)){$('msg').textContent=`${z} isn’t covered. This page knows ${D.zips.join(', ')}.`;return}S.at=null;S.zip=z;S.z=1;reset();$('hits').textContent='';$('msg').textContent=`Showing ZIP code ${z}. Type a cross street for your own answer.`;draw()}
 const find=q=>{const w=q.toLowerCase().split(/[\s&,]+|\band\b/).filter(Boolean);return w.length?D.cross.filter(([n])=>{const l=n.toLowerCase();return w.every(t=>l.includes(t))}).sort((a,b)=>a[0].length-b[0].length).slice(0,7):[]};
 function bind(){
- $('q').oninput=e=>{const v=e.target.value.trim();if(/^\d{5}$/.test(v))return setZip(v);$('hits').replaceChildren(...(/^\d*$/.test(v)?[]:find(v)).map(([n,k])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{$('q').value=n;setHome(k,`Home set near ${n}.`)};return b}))};
- const go=()=>{const v=$('q').value.trim();if(!v)return $('msg').textContent='Type a ZIP code or two street names first.';if(/^\d+$/.test(v)&&v.length!==5)return $('msg').textContent='A ZIP code has 5 digits, such as 77840.';if(/^\d{5}$/.test(v))return setZip(v);const h=find(v)[0];if(h){$('q').value=h[0];setHome(h[1],`Home set near ${h[0]}.`)}else $('msg').textContent='No match. Try two street names, such as “Texas Avenue University Drive”.'};$('qgo').onclick=go;$('q').onkeydown=e=>{if(e.key==='Escape')$('hits').textContent='';if(e.key==='Enter')go()};
+ $('food').innerHTML=Object.entries(FOOD).map(([k,f])=>`<label><input type="radio" name="food" value="${k}">${f.n}<small>${f.u}</small></label>`).join('');$('hold').insertAdjacentHTML('beforeend',Object.entries(HOLD).map(([k,n])=>`<label><input type="radio" name="hold" value="${k}">${n}</label>`).join(''));$('how').innerHTML=Object.entries(MODE).map(([k,n])=>`<label><input type="radio" name="mode" value="${k}">${n}<small></small></label>`).join('');
+ $('food').onchange=e=>{const a=food()?.shop;S.food=e.target.value;if(food().shop!==a)S.store=-1;reset();draw()};$('hold').onchange=e=>{S.hold={...S.hold,[S.food]:e.target.value};reset();draw()};$('how').onchange=e=>{S.mode=e.target.value;reset();draw()};$('store').onchange=e=>{S.store=+e.target.value;S.z=1;reset();draw()};
+ $('q').onfocus=e=>e.target.select();$('q').oninput=e=>{const v=e.target.value.trim();if(/^\d{5}$/.test(v))return setZip(v);$('hits').replaceChildren(...(/^\d*$/.test(v)?[]:find(v)).map(([n,k])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onpointerdown=v=>v.preventDefault();b.onclick=()=>{$('q').value=n;setHome(k,`Home set near ${n}.`)};return b}))};
+ $('q').onkeydown=e=>{if(e.key==='Escape')$('hits').textContent='';if(e.key!=='Enter')return;const v=$('q').value.trim();if(!v)return $('msg').textContent='Type a ZIP code or two street names first.';if(/^\d+$/.test(v)&&v.length!==5)return $('msg').textContent='A ZIP code has 5 digits, such as 77840.';if(/^\d{5}$/.test(v))return setZip(v);const h=find(v)[0];if(h){$('q').value=h[0];setHome(h[1],`Home set near ${h[0]}.`)}else $('msg').textContent='No match. Try two street names, such as “Texas Avenue University Drive”.'};
+ $('q').onblur=()=>setTimeout(()=>{if(!$('hits').contains(document.activeElement))$('hits').textContent=''},150);
  $('loc').onclick=()=>{if(!navigator.geolocation)return $('msg').textContent='This browser can’t share a location. Enter a ZIP code or cross street.';$('msg').textContent='Finding you…';navigator.geolocation.getCurrentPosition(p=>{const[k,m]=near((p.coords.longitude+96.5)*KX,(p.coords.latitude-30.48)*KY);m>1000?$('msg').textContent='You seem to be outside Bryan and College Station. Enter a ZIP code or cross street instead.':($('q').value='',setHome(k,`Using your location, accurate to about ${Math.round(p.coords.accuracy*3.28)} ft.`))},()=>$('msg').textContent='No location available. Enter a ZIP code or cross street instead.',{enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
- document.querySelectorAll('[name=mode]').forEach(r=>r.onchange=()=>{S.mode=r.value;S.store=-1;draw()});$('wx').onchange=e=>{if(e.target.value==='now'&&!fc){$('msg').textContent='Today’s forecast isn’t available right now.';e.target.value=S.wx;return}S.wx=e.target.value;S.slot=S.wx==='now'||S.wx==='own'?0:9;draw()};$('size').onchange=e=>{S.size=+e.target.value;draw()};$('bag').onchange=e=>{S.bag=e.target.checked;draw()};
- for(const i of['own','pace','bw','ba','br'])$(i).oninput=e=>{const v=+e.target.value;if(e.target.value!==''&&e.target.checkValidity()){S[i]=v;draw()}};
- $('bars').onclick=e=>{const b=e.target.closest('button');if(b){S.slot=+b.dataset.i;draw()}};$('stores').onclick=e=>{const b=e.target.closest('button');if(b&&S.at!==null){S.store=+b.dataset.i;S.z=1;draw()}};
- cv.onclick=e=>{const r=cv.getBoundingClientRect(),[k,m]=near((e.clientX-r.left-V.ox)/V.k,(V.oy-(e.clientY-r.top))/V.k);if(m<800){$('q').value='';setHome(k,'Home set from the map.')}};$('zin').onclick=()=>{S.z=Math.min(20,S.z*1.6);map(S.at===null?null:rank(S.at))};$('zout').onclick=()=>{S.z=Math.max(.05,S.z/1.6);map(S.at===null?null:rank(S.at))};
- $('ct').oninput=$('cm').oninput=()=>{S.ct=$('ct').value;S.cm=$('cm').value};$('cal').onclick=()=>{const T=+S.ct,m=+S.cm;if(!(T>=40&&T<=130&&m>=3&&m<=600)){$('cnote').textContent='Enter a temperature from 40 to 130 and minutes from 3 to 600.';return}S.k[S.size]=LIM[2]/(rate(T,{size:S.size})*m);draw()};$('uncal').onclick=()=>{S.k[S.size]=1;draw()};
- let ow=0;const ro=new ResizeObserver(()=>{if(cv.clientWidth!==ow){ow=cv.clientWidth;map(S.at===null?null:rank(S.at))}});ro.observe(cv.parentElement);const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw)}
+ $('wx').onchange=e=>{if(e.target.value==='now'&&!fc){$('msg').textContent='Today’s forecast isn’t available right now.';e.target.value=S.wx;return}S.wx=e.target.value;reset();draw()};
+ $('bday').onchange=e=>{S.bday=e.target.value;reset();draw()};$('tip').onclick=e=>{if(e.target.id==='cls'){S.bday='class';reset();draw()}};
+ for(const i of['own','pace','sh'])$(i).oninput=e=>{if(e.target.value!==''&&e.target.checkValidity()){S[i==='sh'?'sh'+(food().shop||0):i]=+e.target.value;reset();draw()}};
+ $('at').oninput=e=>{S.slot=+e.target.value;draw()};$('c').onclick=e=>{S.slot=scene.pick(e.clientX-$('c').getBoundingClientRect().left);draw()};
+ cv.onclick=e=>{const r=cv.getBoundingClientRect(),[k,m]=near((e.clientX-r.left-V.ox)/V.k,(V.oy-(e.clientY-r.top))/V.k);if(m<800){$('q').value='';setHome(k,'Home set from the map.')}};$('zin').onclick=()=>{S.z=Math.min(20,S.z*1.6);map(...last)};$('zout').onclick=()=>{S.z=Math.max(.05,S.z/1.6);map(...last)};
+ const note=()=>{const f=food();if(f?.ice){const i=SIZES.indexOf(f.ice);$('cnote').textContent=(S.k[i]===1?'Estimate':'Your result')+`: soup in about ${Math.round(LIM[2]/rate(100,{size:i,k:S.k[i]}))} min at 100°F in the shade.`}};$('test').ontoggle=note;$('food').addEventListener('change',note);
+ $('ct').oninput=$('cm').oninput=()=>{S.ct=$('ct').value;S.cm=$('cm').value};$('cal').onclick=()=>{const T=+S.ct,m=+S.cm,i=SIZES.indexOf(food().ice);if(!(T>=40&&T<=130&&m>=3&&m<=600)){$('cnote').textContent='Enter a temperature from 40 to 130 and minutes from 3 to 600.';return}S.k[i]=LIM[2]/(rate(T,{size:i})*m);draw();note()};$('uncal').onclick=()=>{S.k[SIZES.indexOf(food().ice)]=1;draw();note()};
+ let ow=0,mw=0;new ResizeObserver(()=>{const w=$('stage').clientWidth;if(scene&&view&&w&&w!==ow){ow=w;scene.resize()}if(cv.clientWidth!==mw){mw=cv.clientWidth;map(...last)}}).observe(document.querySelector('main'))}
 async function forecast(){const j=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error(r.status);return r.json()};
  const p=await j('https://api.weather.gov/points/30.6014,-96.3144'),w=(await j(p.properties.forecastHourly)).properties,q=w.periods,up=new Date(w.updateTime||w.generatedAt);
  const day=s=>s.slice(0,10),today=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date()),a=q.filter(v=>day(v.startTime)>=today);if(!a.length||a[0].temperatureUnit!=='F')throw Error('forecast');
  fc={up:up.toLocaleString('en-US',{timeZone:TZ,...(Date.now()-up>432e5?{month:'short',day:'numeric'}:{}),hour:'numeric',minute:'2-digit'}),got:Date.now(),h0:+a[0].startTime.slice(11,13)+(day(a[0].startTime)>today?24:0),t:a.map(v=>v.temperature).slice(0,60)}}
-try{const old=JSON.parse(localStorage.icetoday2||'{}');for(const i in S)if(i in old)S[i]=old[i]}catch{}
-try{const[r]=await Promise.all([fetch('town.json'),forecast().catch(e=>{fcErr=true;console.warn('forecast',e)})]);if(!r.ok)throw Error(r.status);D=await r.json();g=graph(D.nodes.length/2,D.edges);
- if(!fc&&S.wx==='now'){S.wx='hot';S.slot=9}if(!D.zips.includes(S.zip))S.zip='77840';
- $('msg').textContent=fc?`Showing ZIP code ${S.zip}. Set your home for your own answer.`:'Today’s forecast didn’t load, so this shows the hottest day of 2026. You can also set a temperature.';bind();draw();const fresh=async()=>{if(document.hidden)return;if(!fc||Date.now()-fc.got>18e5)try{await forecast()}catch{}if(S.wx==='now')draw()};setInterval(fresh,300000);document.addEventListener('visibilitychange',fresh)}
-catch(e){$('msg').textContent='The page data didn’t load. Refresh to try again.';console.error(e)}
+
+try{const o=JSON.parse(localStorage.icetoday3||'{}');for(const i in S)if(i in o)S[i]=o[i];if(!FOOD[S.food])S.food=''}catch{}
+const root=document.documentElement,done=()=>{root.classList.remove('intro','bye');root.classList.add('done');try{sessionStorage.seen=1}catch{}};
+try{const[r]=await Promise.all([fetch('town.json'),forecast().catch(e=>console.warn('forecast',e))]);if(!r.ok)throw Error(r.status);D=await r.json();g=graph(D.nodes.length/2,D.edges);
+ if(!fc&&S.wx==='now')S.wx='hot';if(!D.zips.includes(S.zip))S.zip='77840';
+ $('msg').textContent=fc?`Showing ZIP code ${S.zip}. Type a cross street for your own answer.`:'Today’s forecast didn’t load, so this shows the hottest day of 2026. You can also set a temperature.';bind();draw();fetch('bus.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{B=j},e=>{busErr=true;console.warn('buses',e)}).then(draw);
+ try{scene=(await import('./scene.js')).create($('c'));draw();if(root.classList.contains('intro')&&!$('stage').hidden){const r=$('stage').getBoundingClientRect();root.style.setProperty('--dy',innerHeight*.52-(r.top+r.height/2)+'px');scene.intro();const end=()=>{removeEventListener('pointerdown',end);removeEventListener('keydown',end);clearTimeout(q);scene.skip();root.classList.remove('intro');root.classList.add('bye');setTimeout(done,700)},q=setTimeout(end,2400);addEventListener('pointerdown',end);addEventListener('keydown',end)}else done()}catch(e){console.warn('3D view off',e);scene=null;$('stage').hidden=true;done()}
+ const fresh=async()=>{if(document.hidden)return;if(!fc||Date.now()-fc.got>18e5)try{await forecast()}catch{}if(S.wx==='now'&&fc)draw()};setInterval(fresh,300000);document.addEventListener('visibilitychange',fresh)}
+catch(e){$('msg').textContent='The page data didn’t load. Refresh to try again.';done();console.error(e)}
 </script></body></html>

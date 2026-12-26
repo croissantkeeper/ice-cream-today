@@ -2,12 +2,12 @@
 
 Two pages:
 
-- **`bcs/`: Should I go get ice cream?** Bryan and College Station, Texas. Share a location or enter a ZIP code or cross street; it finds nearby stores, plans the walk home and uses today's National Weather Service forecast.
+- **`bcs/`: Will it make it home?** Ice cream, iced coffee and hot coffee in Bryan and College Station, Texas. One bar per hour shows when to go; walking, biking, driving and the bus are compared side by side. Uses today's National Weather Service forecast.
 - **`web/`: Ice cream countdown.** Metro Phoenix, with bus timetables. The rest of this file is mostly about this one.
 
 Live: <https://croissantkeeper.github.io/ice-cream-today/> and <https://croissantkeeper.github.io/ice-cream-today/web/>
 
-For the Bryan and College Station page, `src/build_bcs.py` makes `bcs/town.json` and `node tests/bcs.test.mjs` checks its walking distances against scipy and its melting times against two published studies. The method, sources and limits are in [docs/how-it-works.md](docs/how-it-works.md). The raw files go in `data/raw/bcs/`; there is no download script for them yet.
+For the Bryan and College Station page, `src/build_bcs.py` and then `src/bcs_coffee.py` make `bcs/town.json`, `src/bcs_bus.py` turns the two bus timetables into `bcs/bus.json` (checked by `tests/bus.test.mjs`), `src/bcs_scene.js` is bundled into `bcs/scene.js` (three.js, MIT, see `bcs/LICENSE-three.txt`), and `node tests/bcs.test.mjs` checks its walking distances against scipy and its melting times against two published studies. The method, sources and limits are in [docs/how-it-works.md](docs/how-it-works.md). The raw files go in `data/raw/bcs/`; there is no download script for them yet.
 
 ## Phoenix page
 

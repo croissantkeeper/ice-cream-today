@@ -13,27 +13,24 @@ export function graph(n,e){const deg=new Int32Array(n+1);for(let i=0;i<e.length;
 // Class 0 motorway, 1 trunk, 2-6 smaller roads, 7 people only. Walking and biking are in metres, driving in minutes.
 const MPH=[60,50,35,35,30,22,12];
 export const COST={walk:(m,c)=>c<2?Infinity:m,bike:(m,c)=>c<2?Infinity:m,drive:(m,c)=>c>6?Infinity:m/(MPH[c]*26.82)};
-export function search(g,src,cost){const d=new Float64Array(g.n).fill(Infinity),prev=new Int32Array(g.n).fill(-1),hk=[],hv=[];d[src]=0;
+// src is a node, or a list of [node, starting cost] to get the nearest of several
+export function search(g,src,cost){const d=new Float64Array(g.n).fill(Infinity),prev=new Int32Array(g.n).fill(-1),hk=[],hv=[];
  const push=(k,v)=>{let i=hk.length;hk.push(k);hv.push(v);while(i){const p=(i-1)>>1;if(hk[p]<=k)break;hk[i]=hk[p];hv[i]=hv[p];i=p}hk[i]=k;hv[i]=v};
  const pop=()=>{const k=hk[0],v=hv[0],K=hk.pop(),V=hv.pop(),n=hk.length;if(n){let i=0;for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&hk[c+1]<hk[c])c++;if(hk[c]>=K)break;hk[i]=hk[c];hv[i]=hv[c];i=c}hk[i]=K;hv[i]=V}return[k,v]};
- push(0,src);while(hk.length){const[k,u]=pop();if(k>d[u])continue;for(let p=g.ptr[u];p<g.ptr[u+1];p++){const x=k+cost(g.m[p],g.c[p]),v=g.to[p];if(x<d[v]){d[v]=x;prev[v]=u;push(x,v)}}}return{d,prev}}
-// Heat absorbed on the way home: segs [[minutes, inside], ...] starting at minute t; temp(minute) in F
-export function melt(segs,t,temp,o){let f=0,x=0,soup=null;for(const[d,cabin]of segs)for(let r=d;r>0;){const n=Math.min(1,r),F=cabin?cabin(x+n/2,temp(t+x)):temp(t+x+n/2),q=rate(F,o);if(soup===null&&f+q*n>=LIM[2])soup=x+(LIM[2]-f)/q;f+=q*n;x+=n;r-=n}return{f,soup,min:x}}
+ for(const[s,c]of typeof src==='number'?[[src,0]]:src)if(c<d[s]){d[s]=c;push(c,s)}while(hk.length){const[k,u]=pop();if(k>d[u])continue;for(let p=g.ptr[u];p<g.ptr[u+1];p++){const x=k+cost(g.m[p],g.c[p]),v=g.to[p];if(x<d[v]){d[v]=x;prev[v]=u;push(x,v)}}}return{d,prev}}
 
-// Hand-drawn tower: flat colour sits slightly off its ink outline; heat squashes scoops, then drips, then puddles
-export const FL=['#fbf0c4','#e08aa2','#ee9a35','#f8d93f','#5f9e4b','#a8d5ea','#f4bd7c','#7a4630'], rnd=n=>{const v=Math.sin(n*127.1+3)*43758.5;return v-Math.floor(v)};
-const ink=(d,w=3)=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const both=(d,c)=>`<path d="${d}" fill="${c}" transform="translate(3 3)"/>`+ink(d);
-function scoop(i,x,y,w,h,m){const c=FL[i],r=k=>rnd(i*31+k),top=`M${x-w} ${y}C${x-w-3} ${y-h*1.0} ${x-w*.62} ${y-h*1.38} ${x+r(1)*6-3} ${y-h*1.38}S${x+w+4} ${y-h*.95} ${x+w} ${y}Z`;
- const n=7,W=w*1.17,s=2*W/n;let d=`M${x-W} ${y-3}`;for(let k=0;k<n;k++)d+=`q${s/2} ${-(7+r(k)*5)*(1-m*.5)} ${s} ${k%2?2:-2}`;d+=`q7 9 -4 13`;for(let k=0;k<n;k++)d+=`q${-s/2} ${9+r(k+9)*8} ${-s} ${k%2?-1:1}`;d+='q-9 -5 4 -14Z';
- const cr=h<16?'':ink(`M${x-w*.55} ${y-h*.72}q${w*.3} ${-h*.3} ${w*.62} ${-h*.2}M${x-w*.1} ${y-h*.5}q${w*.25} ${-h*.18} ${w*.6} ${h*.02}M${x-w*.62} ${y-h*.38}q${w*.12} ${-h*.1} ${w*.26} ${-h*.08}`,2);
- return both(top,c)+cr+both(d,c)}
-export function cone(f){const m=Math.min(f/LIM[2],1),q=m**1.4,over=Math.max(0,Math.min(f/LIM[2]-.35,1)),gap=47-36*q,w=58+14*q,h=40-28*q,B=402;let o='';
- const R=20,sx=338,sy=30,F='#f8d93f';o+=both(`M${sx-R} ${sy}C${sx-R} ${sy-28} ${sx+R+2} ${sy-26} ${sx+R} ${sy+1}S${sx-R} ${sy+27} ${sx-R} ${sy}Z`,F)+ink([...Array(8)].map((_,k)=>{const a=k*.785+.2,c=Math.cos(a),s=Math.sin(a);return`M${sx+c*31} ${sy+s*31}L${sx+c*(39+m*9)} ${sy+s*(39+m*9)}`}).join(''));
- if(over>.02)[[5,1],[1,.74],[3,.48],[0,.24]].forEach(([c,k])=>{const a=(40+over*125)*k,b=(5+over*20)*k,y=612;o+=both(`M${200-a} ${y}C${200-a} ${y-b*1.3} ${200-a*.3} ${y-b*.8} ${200} ${y-b}S${200+a+6} ${y-b*1.2} ${200+a} ${y+2}S${200+a*.4} ${y+b*.9} ${200-6} ${y+b}S${200-a-4} ${y+b*1.1} ${200-a} ${y}Z`,FL[c])});
- const C=`M144 ${B}Q200 ${B-10} 256 ${B}L206 608Q200 617 194 608Z`;let g='';for(let k=-3;k<9;k++)g+=`M${110+k*24} ${B-10}l90 215M${290-k*24} ${B-10}l-90 215`;
- o+=`<clipPath id="cc"><path d="${C}"/></clipPath><path d="${C}" fill="#dba25c" transform="translate(3 3)"/><g clip-path="url(#cc)">${ink(g,2)}</g>`+ink(C);
- for(let i=0;i<8;i++){const x=200+Math.sin(i*1.9)*4+q*Math.sin(i*1.3+.6)*12+q*i*2.2,y=B+4-i*gap,ww=w-i*1.5;
-  if(m>.18)[-.75,.1,.8].forEach((k,z)=>{const l=(m-.18)*(26+rnd(i*7+z)*(i?46:120));if((i+z)%2&&i)return;const X=x+k*ww,v=6+rnd(i+z)*3;o+=both(`M${X-v} ${y+4}V${y+8+l}q${v} ${v*1.8} ${2*v} 0V${y+4}`,FL[i])});
-  o+=scoop(i,x,y,ww,h,m)}
- return o}
+// What you carry. kg, m2, J/kgK, start in C, g = kg of ice, grip = how much of a hand's heat gets in. Sizes are assumed
+const ICE=['still hard','a bit soft','half melted','soup'],COLD=['full of ice','a bit watery','watery','no longer cold'],HOT=['still hot','warm','lukewarm','cold'];
+export const FOOD={pint:{n:'Pint',u:'ice cream',ice:SIZES[0],grip:.5,w:ICE},tub:{n:'Big tub',u:'1.5 quarts',ice:SIZES[1],grip:.5,w:ICE},bar:{n:'Ice cream bar',u:'one',ice:SIZES[2],grip:0,w:ICE},
+ iced:{n:'Iced coffee',u:'16 oz',m:.47,a:.036,c:4000,T:2,g:.12,grip:1,shop:1,w:COLD},hot:{n:'Hot coffee',u:'16 oz',m:.47,a:.036,c:4180,T:75,grip:.5,shop:1,w:HOT}};
+// CUP: W/m2K for a cup, assumed. HAND: about 0.33 W/K at 32 C, from one home test. BAG: share of heat an insulated bag lets in, assumed
+export const CUP=10,HAND=.33,BAG=.35,HOTC=[60,50,38],toF=c=>c*1.8+32;
+// segs [[minutes, cabin?], ...] from minute t; temp(minute) in F. v = share of the ice melted (may pass 1), or C for hot coffee
+export function carry(f,segs,t,temp,{hold='bag',k=1}={}){let v=f.T===undefined||f.g?0:f.T,x=0,soup=null;const b=hold==='cool'?BAG:1,hand=hold==='hand'?HAND*f.grip*60:0,mc=f.m*f.c;
+ for(const[d,cabin]of segs)for(let r=d;r>0;){const n=Math.min(1,r),C=((cabin?cabin(x+n/2,temp(t+x)):temp(t+x+n/2))-32)/1.8,was=v;
+  if(f.ice){v+=n*(k*b*share(C,f.ice.m,f.ice.a)+hand*(32-FREEZE)/(f.ice.m*HEAT));if(soup===null&&v>=LIM[2])soup=x+n*(LIM[2]-was)/(v-was)}
+  else if(f.g){const L=f.g*334e3,T=f.T+Math.max(0,v-1)*L/mc;v=Math.max(0,v+n*(CUP*f.a*60*b*(C-T)+hand*(32-T))/L)}
+  else v=C+(v-C)*Math.exp(-CUP*f.a*60*b*n/mc)+hand*(32-v)*n/mc;
+  x+=n;r-=n}
+ const s=f.ice?state(v):f.g?(v<.25?0:v<.7?1:(v-1)*f.g*334e3/mc<10?2:3):v>=HOTC[0]?0:v>=HOTC[1]?1:v>=HOTC[2]?2:3;
+ return{v,s,soup,min:x,h:Math.max(.03,Math.min(1,f.ice?1-v/.9:f.g?1-v/1.8:(v-20)/55))}}

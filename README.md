@@ -5,15 +5,15 @@ Two pages:
 - **`bcs/`: Should I go get ice cream?** Bryan and College Station, Texas. Share a location or enter a ZIP code or cross street; it finds nearby stores, plans the walk home and uses today's National Weather Service forecast.
 - **`web/`: Ice cream countdown.** Metro Phoenix, with bus timetables. The rest of this file is mostly about this one.
 
-To put them online, turn on GitHub Pages for this repository (Settings, Pages, deploy from the `main` branch, root folder). The live forecast and location need the page to be on its own site.
+Live: <https://croissantkeeper.github.io/ice-cream-today/> and <https://croissantkeeper.github.io/ice-cream-today/web/>
 
-For the Bryan and College Station page, `src/build_bcs.py` makes `bcs/town.json` and `node tests/bcs.test.mjs` checks its walking distances against scipy. The raw files go in `data/raw/bcs/`; there is no download script for them yet.
+For the Bryan and College Station page, `src/build_bcs.py` makes `bcs/town.json` and `node tests/bcs.test.mjs` checks its walking distances against scipy and its melting times against two published studies. The method, sources and limits are in [docs/how-it-works.md](docs/how-it-works.md). The raw files go in `data/raw/bcs/`; there is no download script for them yet.
 
 ## Phoenix page
 
 An ice cream countdown for people without a car in metro Phoenix. Pick a home, a store and a time, and see whether a pint gets home by bus or on foot hard, soft or as soup.
 
-**Prototype. The melting speed is an estimate and has not been tested.** The page has a field to replace it with your own measurement.
+**The melting speed is an estimate based on published lab tests**, explained in [docs/how-it-works.md](docs/how-it-works.md). The page has a field to replace it with your own measurement.
 
 ## Data
 

@@ -43,6 +43,8 @@ footer{padding-block:12px 48px;font-size:15px}footer li{margin:4px 0;max-width:5
 #bars button{min-height:14px}.st{display:grid;gap:0;margin:0;padding:0;list-style:none}.st button{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:2px solid var(--line);border-radius:0;background:none;padding:10px 4px}.st button[aria-pressed=true]{background:var(--card)}.st b{width:18px;height:18px;border:1.5px solid var(--ink);border-radius:6px}.st small{display:block;font-size:14px}
 .near{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:start}#map{cursor:crosshair}
 @media(max-width:800px){.near{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#cone{height:330px}.find{grid-template-columns:minmax(0,1fr)}#hours span:nth-child(even){visibility:hidden}}
+#live{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:10px}#live i{flex:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--none)}#live.on i{background:#5f9e4b}
+footer details{border-top:2px solid var(--line);margin-top:10px}footer summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:16px}footer summary::before{content:"+";width:22px;font-weight:700}footer details[open] summary::before{content:"−"}footer details>:last-child{margin-bottom:14px}footer .form{max-width:520px;margin-top:12px}
 </style></head><body>
 <header><h1>Should I go get ice cream?</h1><p>For Bryan and College Station. Uses today’s forecast and the streets between the store and your door.</p></header>
 <section class="top">
@@ -51,7 +53,7 @@ footer{padding-block:12px 48px;font-size:15px}footer li{margin:4px 0;max-width:5
   <div class="find"><div><input type="text" id="q" autocomplete="off" placeholder="ZIP code or cross street" aria-label="ZIP code or cross street"><div id="hits"></div></div><button class="go" id="loc">Use my location</button></div>
   <p id="msg" role="status" style="font-size:15px">Loading the streets…</p>
   <div class="seg" role="radiogroup" aria-label="How you travel"><label><input type="radio" name="mode" id="walk" value="walk">Walk</label><label><input type="radio" name="mode" id="bike" value="bike">Bike</label><label><input type="radio" name="mode" id="drive" value="drive">Drive</label><label><input type="radio" name="mode" id="bus" value="bus">Bus</label></div>
-  <div class="verdict" id="verdict" aria-live="polite">…</div><p id="why"></p><p class="tip" id="tip"></p>
+  <div class="verdict" id="verdict" aria-live="polite">…</div><p id="why"></p><p id="live"><i></i><span></span></p><p class="tip" id="tip"></p>
   <div class="form">
    <label>Weather<select id="wx"><option value="now">Today’s forecast</option><option value="hot">Hottest day of 2026 (Aug 22)</option><option value="july">Typical July day</option><option value="own">Set a temperature</option></select></label>
    <label>Size<select id="size"><option value="0">Pint</option><option value="1">1.5-quart tub</option><option value="2">Ice cream bar</option></select></label>
@@ -67,21 +69,19 @@ footer{padding-block:12px 48px;font-size:15px}footer li{margin:4px 0;max-width:5
 <section><h2 id="besth">When to go</h2><div id="bars"></div><div id="hours"></div><p id="barn" style="margin-top:8px"></p></section>
 <section class="near"><div><h2 id="sth">Stores near you</h2><ul class="st" id="stores"></ul></div>
 <div><div class="mapbox"><canvas id="map" aria-label="Map of streets, stores and the way home"></canvas><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div><div class="key" id="tkey" style="margin-top:10px"></div><p style="margin-top:6px">Tap the map to set your home there.</p></div></section>
-<section class="two">
- <div><h2>Use your own melt test</h2><p>The melting speed is an estimate. Leave ice cream of the size selected above in the shade, with no insulated bag, and time how long it takes to turn to soup. Enter the result and the whole page updates.</p></div>
- <div><div class="form" style="margin-top:0"><label>Air temperature (°F)<input type="number" id="ct" min="40" max="130" inputmode="decimal"></label><label>Minutes until soup<input type="number" id="cm" min="3" max="600" inputmode="decimal"></label></div>
- <div class="row" style="margin-top:12px"><button class="go" id="cal">Use my result</button><button id="uncal">Back to the estimate</button></div><p id="cnote" role="status" style="margin-top:8px"></p></div>
-</section>
-<footer><h2>How it works, and where it falls short</h2><ul>
-<li><strong>The melting speed is an estimate and has not been tested.</strong> Ice cream counts as soft at 15% of the heat needed for a full melt, half melted at 40% and soup at 70%. An insulated bag is assumed to block 65% of the heat. Direct sun is not included and would melt it faster.</li>
-<li>Your location stays on this device and is not saved. The forecast is requested for one fixed point in College Station.</li>
-<li>Routes follow the shortest streets and paths. Missing sidewalks, shade, traffic lights and hard crossings are not included, so check the route before you walk it. Highways are left out for walking and biking.</li>
-<li>Trips assume 15 minutes in the store. Biking is 9 mph. Driving ignores traffic and one-way streets, and adds 3 minutes for parking. A car parked by day is assumed to be 30°F hotter than outside at first and to cool to 75°F.</li>
-<li>Bus times are the ones you type in. Aggie Spirit and Brazos Transit District schedules are not connected.</li>
-<li>ZIP results use sample homes weighted by 2020–2024 census household estimates. Dorms are not counted as households. Store hours are not checked.</li>
-<li>This shows whether ice cream melts, not whether food is safe to eat.</li>
-<li>Data: <a href="https://www.weather.gov/documentation/services-web-api">National Weather Service</a> forecast, <a href="https://registry.opendata.aws/noaa-ghcnh/">NOAA</a> 2026 temperatures at Easterwood Field, <a href="https://overturemaps.org/">Overture Maps</a> stores and streets (streets © OpenStreetMap contributors), US Census Bureau.</li>
-</ul></footer>
+<footer>
+<p>Melting times are estimates based on published lab tests, and brands vary. Check sidewalks and crossings before you walk a route.</p>
+<details><summary>About the data</summary><ul>
+<li>Weather: <a href="https://www.weather.gov/documentation/services-web-api">National Weather Service</a> hourly forecast for College Station, loaded live. Past days: <a href="https://registry.opendata.aws/noaa-ghcnh/">NOAA</a> records from Easterwood Field.</li>
+<li>Stores and streets: <a href="https://overturemaps.org/">Overture Maps</a>, December 2026 (streets © OpenStreetMap contributors). Store hours are not checked.</li>
+<li>Melting: fitted to lab tests from the University of Wisconsin–Madison and checked against a 2023 study in <i>Foods</i>.</li>
+<li>Your location stays on this device and is not saved.</li>
+<li><a href="https://github.com/croissantkeeper/ice-cream-today/blob/main/docs/how-it-works.md">Full method, sources and limits on GitHub</a></li></ul></details>
+<details><summary>Use your own melt test</summary><p>Leave ice cream of the size selected above in the shade, with no insulated bag, and time how long it takes to turn to soup.</p>
+<div class="form"><label>Air temperature (°F)<input type="number" id="ct" min="40" max="130" inputmode="decimal"></label><label>Minutes until soup<input type="number" id="cm" min="3" max="600" inputmode="decimal"></label></div>
+<div class="row" style="margin-top:12px"><button class="go" id="cal">Use my result</button><button id="uncal">Back to the estimate</button></div><p id="cnote" role="status" style="margin-top:8px"></p></details>
+</footer>
+
 <script type="module">
 import{LIM,SIZES,state,rate,graph,COST,search,melt,cone}from'./core.js';
 const $=i=>document.getElementById(i),NAMES=['still hard','a bit soft','half melted','soup'],COL=['--s0','--s1','--s2','--s3'],TZ='America/Chicago';
@@ -108,7 +108,7 @@ function zipMins(){const z=D.zips.indexOf(S.zip),b=new Map;for(const[k,w,q]of D.
 function zipAt(b,s){const n=[0,0,0,0];let w=0;for(const[m,q]of b){n[state(home(m,m,s).f)]+=q;w+=q}let c=0;const mid=b.find(([,q])=>(c+=q)>=w/2);return{n:n.map(v=>v/w),mid:home(mid[0],mid[0],s),m:mid[0]}}
 const at=m=>hm(m)+(m>=1440?' tomorrow':'');
 const addr=s=>s.a.split(/ (?:Ste|Suite|College Station|Bryan)\b/)[0];
-const pct=v=>v>.995?'all':v<.005?'none':Math.round(v*100)+'%';
+const share=v=>{const n=Math.round(v*100);return n>99?(v>1-1e-9?'every':'nearly every')+' home can get it back hard or only a bit soft.':n<1?(v<1e-9?'no':'almost no')+' home can get it back better than half melted.':`${n}% of homes can get it back hard or only a bit soft; in the other ${100-n}% it would be half melted or worse.`};
 const HEAD=['Yes, go!','Go, but it’ll be soft','Not a great idea','No. It’ll be soup'];
 const around=()=>{const z=D.zips.indexOf(S.zip),q=D.homes.filter(v=>v[2]===z),x=q.reduce((a,v)=>a+X(v[0]),0)/q.length,y=q.reduce((a,v)=>a+Y(v[0]),0)/q.length;return D.stores.map((s,i)=>({i,d:Math.hypot(s.x-x,s.y-y)})).sort((a,b)=>a.d-b.d).slice(0,6)};
 function draw(){if(!D)return;makeSlots();for(const m of['walk','bike','drive','bus'])$(m).checked=S.mode===m;for(const i of['wx','size','own','pace','bw','ba','br','ct','cm'])if(document.activeElement!==$(i))$(i).value=S[i];$('bag').checked=S.bag;
@@ -121,7 +121,8 @@ function draw(){if(!D)return;makeSlots();for(const m of['walk','bike','drive','b
  else if(S.mode==='bus'){$('verdict').textContent='Where do you live?';$('why').textContent='Bus times differ from home to home. Use your location, a cross street or the map.';$('tip').textContent='';f=0}
  else{zb=zipMins();const a=slots.map((_,s)=>zipAt(zb,s)),z=a[S.slot],ok=z.n[0]+z.n[1];F=a.map(q=>({...q.mid,ok:q.n[0]+q.n[1]}));f=z.mid.f;
   $('verdict').textContent=ok>.85?'Yes, for most homes':ok>.5?'Depends where you live':'Not a great idea';
-  $('why').textContent=`Leave ${when} in ${S.zip}, about ${Math.round(temp(z.mid.t))}°F on the way home: ${pct(ok)} of homes can get it back hard or only a bit soft, ${pct(z.n[2]+z.n[3])} would have it half melted or worse. The middle home is ${z.m} min from its nearest store.`;$('tip').textContent='Use your location or a cross street for your own answer.'}
+  $('why').textContent=`Leave ${when} in ${S.zip}, about ${Math.round(temp(z.mid.t))}°F on the way home: ${share(ok)} The middle home is ${z.m} min from its nearest store.`;$('tip').textContent='Use your location or a cross street for your own answer.'}
+ {const L=S.wx==='now';$('live').className=L?'on':'';$('live').lastElementChild.textContent=L?`Live forecast from the National Weather Service, issued ${fc.up}`:S.wx==='own'?'Using the temperature you set, not the live forecast':S.wx==='hot'?'Measured by NOAA at Easterwood Field on August 22, 2026':'Typical (median) July 2026 day, from NOAA records at Easterwood Field'}
  $('cone').innerHTML=cone(f);const mx=Math.max(...slots.map(temp)),mn=Math.min(...slots.map(temp));
  $('bars').innerHTML=slots.map((t,i)=>`<button data-i="${i}" class="${i===S.slot?'on':''}" style="height:${30+(temp(t)-mn)/Math.max(mx-mn,8)*66}%;background:var(${F[i]?COL[state(F[i].f)]:'--none'})" aria-label="${hm(t)}, ${Math.round(temp(t))}°F${F[i]?', '+NAMES[state(F[i].f)]:''}"></button>`).join('');
  $('hours').innerHTML=slots.map(t=>`<span>${hr(Math.floor(t/60)*60)}<br>${Math.round(temp(t))}°</span>`).join('');
@@ -130,7 +131,7 @@ function draw(){if(!D)return;makeSlots();for(const m of['walk','bike','drive','b
  const sl=rk||[];$('sth').textContent=rk?'Stores near you':`Stores around ${S.zip}`;$('stores').innerHTML=(rk?sl.slice(0,6):around()).map(q=>{const s=D.stores[q.i],h=rk&&home(q.m,q.m,S.slot);return`<li><button data-i="${q.i}" aria-pressed="${!!rk&&q.i===(S.store<0?rk[0].i:S.store)}" ${rk?'':'disabled'}><b style="background:var(${h?COL[state(h.f)]:'--none'})"></b><span>${s.c}<small>${addr(s)}</small></span><span>${h?Math.round(h.min)+' min':''}</span></button></li>`}).join('');
  $('tkey').innerHTML=NAMES.map((n,i)=>`<span><b style="background:var(${COL[i]})"></b>${n[0].toUpperCase()+n.slice(1)}</span>`).join('');
  const r=rate(100,{size:S.size,k:S.k[S.size]});$('cnote').textContent=(S.k[S.size]===1?'Estimate':'Your result')+`: soup in about ${Math.round(LIM[2]/r)} min at 100°F in the shade, no insulated bag.`;
- map(rk);try{const{at,label,slot,store,z,...keep}=S;localStorage.icetoday=JSON.stringify(keep)}catch{}}
+ map(rk);try{const{at,label,slot,store,z,...keep}=S;localStorage.icetoday2=JSON.stringify(keep)}catch{}}
 const cv=$('map'),cx=cv.getContext('2d'),tone=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
 function map(rk){const w=cv.clientWidth,h=Math.round(Math.min(w*.85,560)),d=devicePixelRatio||1;cv.style.height=h+'px';cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
  const s=rk&&(S.store<0?rk[0].i:S.store),path=[];if(rk&&S.mode!=='bus'){const p=R[S.mode==='drive'?'drive':'walk'][s].prev;for(let k=S.at;k>=0;k=p[k])path.push(k)}
@@ -158,12 +159,12 @@ function bind(){
  $('ct').oninput=$('cm').oninput=()=>{S.ct=$('ct').value;S.cm=$('cm').value};$('cal').onclick=()=>{const T=+S.ct,m=+S.cm;if(!(T>=40&&T<=130&&m>=3&&m<=600)){$('cnote').textContent='Enter a temperature from 40 to 130 and minutes from 3 to 600.';return}S.k[S.size]=LIM[2]/(rate(T,{size:S.size})*m);draw()};$('uncal').onclick=()=>{S.k[S.size]=1;draw()};
  let ow=0;const ro=new ResizeObserver(()=>{if(cv.clientWidth!==ow){ow=cv.clientWidth;map(S.at===null?null:rank(S.at))}});ro.observe(cv.parentElement);const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw)}
 async function forecast(){const j=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error(r.status);return r.json()};
- const p=await j('https://api.weather.gov/points/30.6014,-96.3144'),q=(await j(p.properties.forecastHourly)).properties.periods;
+ const p=await j('https://api.weather.gov/points/30.6014,-96.3144'),w=(await j(p.properties.forecastHourly)).properties,q=w.periods,up=new Date(w.updateTime||w.generatedAt);
  const day=s=>s.slice(0,10),today=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date()),a=q.filter(v=>day(v.startTime)>=today);if(!a.length||a[0].temperatureUnit!=='F')throw Error('forecast');
- fc={h0:+a[0].startTime.slice(11,13)+(day(a[0].startTime)>today?24:0),t:a.map(v=>v.temperature).slice(0,60)}}
-try{const old=JSON.parse(localStorage.icetoday||'{}');for(const i in S)if(i in old)S[i]=old[i]}catch{}
+ fc={up:up.toLocaleString('en-US',{timeZone:TZ,...(Date.now()-up>432e5?{month:'short',day:'numeric'}:{}),hour:'numeric',minute:'2-digit'}),got:Date.now(),h0:+a[0].startTime.slice(11,13)+(day(a[0].startTime)>today?24:0),t:a.map(v=>v.temperature).slice(0,60)}}
+try{const old=JSON.parse(localStorage.icetoday2||'{}');for(const i in S)if(i in old)S[i]=old[i]}catch{}
 try{const[r]=await Promise.all([fetch('town.json'),forecast().catch(e=>{fcErr=true;console.warn('forecast',e)})]);if(!r.ok)throw Error(r.status);D=await r.json();g=graph(D.nodes.length/2,D.edges);
  if(!fc&&S.wx==='now'){S.wx='hot';S.slot=9}if(!D.zips.includes(S.zip))S.zip='77840';
- $('msg').textContent=fc?`Showing ZIP code ${S.zip}. Set your home for your own answer.`:'Today’s forecast didn’t load, so this shows the hottest day of 2026. You can also set a temperature.';bind();draw();setInterval(()=>{if(S.wx==='now'&&fc&&document.activeElement===document.body)draw()},300000)}
+ $('msg').textContent=fc?`Showing ZIP code ${S.zip}. Set your home for your own answer.`:'Today’s forecast didn’t load, so this shows the hottest day of 2026. You can also set a temperature.';bind();draw();const fresh=async()=>{if(document.hidden)return;if(!fc||Date.now()-fc.got>18e5)try{await forecast()}catch{}if(S.wx==='now')draw()};setInterval(fresh,300000);document.addEventListener('visibilitychange',fresh)}
 catch(e){$('msg').textContent='The page data didn’t load. Refresh to try again.';console.error(e)}
 </script></body></html>

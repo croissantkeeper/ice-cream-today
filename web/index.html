@@ -66,7 +66,7 @@ footer{padding-block:12px 48px;font-size:15px}footer li{margin:4px 0;max-width:5
  <div class="row" style="margin-top:12px"><button class="go" id="cal">Use my result</button><button id="uncal">Back to the estimate</button></div><p id="cnote" role="status" style="margin-top:8px"></p></div>
 </section>
 <footer><h2>How it works, and where it falls short</h2><ul>
-<li><strong>The melting speed is an estimate and has not been tested.</strong> It tracks how much heat the ice cream absorbs: at 15% of the heat for a full melt it counts as soft, at 40% half melted, at 70% soup. An insulated bag is assumed to block 65% of the heat. Direct sun is not included and would melt it faster.</li>
+<li><strong>The melting speed is an estimate based on published lab tests</strong> (<a href="https://github.com/croissantkeeper/ice-cream-today/blob/main/docs/how-it-works.md">method and sources</a>). It tracks how much heat the ice cream absorbs: at 15% of the heat for a full melt it counts as soft, at 40% half melted, at 70% soup. An insulated bag is assumed to block 65% of the heat. Direct sun is not included and would melt it faster.</li>
 <li>Walking and waiting use the outdoor temperature on a typical day or the hottest day of the month; the bus or train is taken as 75°F. Half the walking is assumed to come before the ride and half after.</li>
 <li>Routes come from the Valley Metro timetable updated in December 2026, and that winter schedule is used all year. Transit is assumed to run on time. Walking is 2.7 mph, up to half a mile to or from a stop, or one mile when walking all the way.</li>
 <li>Each neighborhood is one census block group with one stand-in home, and lists up to three large chain stores, the quickest to get home from. Store distances are straight lines. Gray means no route within these limits, not that nobody can get home.</li>
@@ -83,7 +83,7 @@ let H=[],W=[],pos=1,anim=0;
 const mins=i=>487+i*40, clock=t=>{t=Math.round(t)%1440;const h=t/60|0;return (h%12||12)+':'+String(t%60).padStart(2,'0')+(h<12?' am':' pm')};
 const temp=t=>{const m=W[parseInt(S.wx)-1],a=S.wx.endsWith('h')?m.hot:m.typical,x=Math.min(t/60,23),i=x|0;return a[i]+(a[Math.min(i+1,23)]-a[i])*(x-i)};
 // Share of the heat needed for a full melt that is absorbed per minute at a given air temperature
-const rate=(F,bus,s=S.size,k=S.k[s],bag=S.bag)=>k*(bag?.35:1)*(bus?8:10)*SIZES[s].a*Math.max((F-32)/1.8+8,0)*60/(SIZES[s].m*195000);
+const rate=(F,bus,s=S.size,k=S.k[s],bag=S.bag)=>k*(bag?.35:1)*9.5*SIZES[s].a*Math.max((F-32)/1.8+2.5,0)*60/(SIZES[s].m*195000);
 const state=f=>f<LIM[0]?0:f<LIM[1]?1:f<LIM[2]?2:3;
 function trip(h,si,ti){const s=h.s[si];if(!s)return null;const e=s[2+S.day].slice(ti*4,ti*4+4);if(e[0]==='~')return null;
  let [w,a,b,r]=[...e].map(c=>c.charCodeAt(0)-33);let start=mins(ti);if(S.inside&&a>5){start+=a-5;a=5}
@@ -132,9 +132,9 @@ function map(){const w=cv.clientWidth,ht=Math.round(w*Math.min(.77,520/w+.05)),d
  cx.font='600 14px system-ui';cx.textAlign='center';for(const[n,lo,la]of[['Phoenix',-112.074,33.449],['Glendale',-112.186,33.538],['Mesa',-111.831,33.415],['Tempe',-111.94,33.425],['Scottsdale',-111.899,33.545],['Chandler',-111.841,33.306]]){const x=X((lo+112.5)*1e4),y=Y((33.8-la)*1e4);cx.lineWidth=4;cx.strokeStyle='#fbf6ee';cx.strokeText(n,x,y);cx.fillStyle='#35241f';cx.fillText(n,x,y)}
  const x=X(p[0]),y=Y(p[1]);cx.beginPath();cx.arc(x,y,9,0,7);cx.fillStyle='#fff';cx.fill();cx.lineWidth=4;cx.strokeStyle='#35241f';cx.stroke()}
 function stores(){const h=H[S.h];$('store').replaceChildren(...h.s.map((s,i)=>new Option(`${s[0]} ${(s[1]*.621).toFixed(1)} mi`,i)));$('store').disabled=!h.s.length;if(S.store>=h.s.length)S.store=0;$('store').value=S.store}
-function all(){for(const i of['day','wx','size'])$(i).value=S[i];$('bag').checked=S.bag;$('inside').checked=S.inside;stores();pos=1;cancelAnimationFrame(anim);paint();bars();city();note();try{localStorage.icecream=JSON.stringify(S)}catch{}}
+function all(){for(const i of['day','wx','size'])$(i).value=S[i];$('bag').checked=S.bag;$('inside').checked=S.inside;stores();pos=1;cancelAnimationFrame(anim);paint();bars();city();note();try{localStorage.icecream2=JSON.stringify(S)}catch{}}
 function note(){const k=S.k[S.size],r=rate(100,false,S.size,k,false);$('cnote').textContent=(k===1?'Estimate':'Your result')+`: soup in about ${Math.round(LIM[2]/r)} min at 100°F in the shade, no insulated bag.`}
-function boot(d){let o={};try{o=JSON.parse(localStorage.icecream||'{}')}catch{}Object.assign(S,o,d||{});
+function boot(d){let o={};try{o=JSON.parse(localStorage.icecream2||'{}')}catch{}Object.assign(S,o,d||{});
  if(!(S.h>=0&&S.h<H.length)){let b=-1;H.forEach((h,i)=>{const t=trip(h,0,S.time);if(t&&t.r&&t.total>=26&&t.total<=38&&h.c>b){b=h.c;S.h=i}})}
  $('wx').replaceChildren(...W.flatMap(m=>[new Option(`${MON[m.month-1]} typical ${Math.max(...m.typical)}°F`,m.month+'t'),new Option(`${MON[m.month-1]} hottest ${Math.max(...m.hot)}°F`,m.month+'h')]));
  $('names').replaceChildren(...[...new Set(H.map(h=>h.n))].map(n=>new Option(n)));$('ct').value=S.ct;$('cm').value=S.cm;$('load').hidden=true;all();

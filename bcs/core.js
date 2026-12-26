@@ -1,8 +1,10 @@
 // Shared logic for the page and tests/bcs.test.mjs
 export const LIM=[.15,.4,.7], SIZES=[{m:.30,a:.041},{m:.80,a:.075},{m:.07,a:.013}];
 export const state=f=>f<LIM[0]?0:f<LIM[1]?1:f<LIM[2]?2:3;
-// Share of a full melt absorbed per minute at air temperature F. inside: still air in a vehicle
-export const rate=(F,{size=0,bag=false,k=1,inside=false}={})=>k*(bag?.35:1)*(inside?8:10)*SIZES[size].a*Math.max((F-32)/1.8+8,0)*60/(SIZES[size].m*195000);
+// Share of a full melt absorbed per minute at air temperature F. U is fitted to published melting tests; see docs/how-it-works.md
+export const U=9.5, FREEZE=-2.5, HEAT=195000;
+export const share=(C,m,a)=>U*a*Math.max(C-FREEZE,0)*60/(m*HEAT);
+export const rate=(F,{size=0,bag=false,k=1}={})=>k*(bag?.35:1)*share((F-32)/1.8,SIZES[size].m,SIZES[size].a);
 
 // Compact adjacency lists from [u,v,metres,class,...]
 export function graph(n,e){const deg=new Int32Array(n+1);for(let i=0;i<e.length;i+=4){deg[e[i]+1]++;deg[e[i+1]+1]++}for(let i=0;i<n;i++)deg[i+1]+=deg[i];
@@ -16,7 +18,7 @@ export function search(g,src,cost){const d=new Float64Array(g.n).fill(Infinity),
  const pop=()=>{const k=hk[0],v=hv[0],K=hk.pop(),V=hv.pop(),n=hk.length;if(n){let i=0;for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&hk[c+1]<hk[c])c++;if(hk[c]>=K)break;hk[i]=hk[c];hv[i]=hv[c];i=c}hk[i]=K;hv[i]=V}return[k,v]};
  push(0,src);while(hk.length){const[k,u]=pop();if(k>d[u])continue;for(let p=g.ptr[u];p<g.ptr[u+1];p++){const x=k+cost(g.m[p],g.c[p]),v=g.to[p];if(x<d[v]){d[v]=x;prev[v]=u;push(x,v)}}}return{d,prev}}
 // Heat absorbed on the way home: segs [[minutes, inside], ...] starting at minute t; temp(minute) in F
-export function melt(segs,t,temp,o){let f=0,x=0,soup=null;for(const[d,cabin]of segs)for(let r=d;r>0;){const n=Math.min(1,r),F=cabin?cabin(x+n/2,temp(t+x)):temp(t+x+n/2),q=rate(F,{...o,inside:!!cabin});if(soup===null&&f+q*n>=LIM[2])soup=x+(LIM[2]-f)/q;f+=q*n;x+=n;r-=n}return{f,soup,min:x}}
+export function melt(segs,t,temp,o){let f=0,x=0,soup=null;for(const[d,cabin]of segs)for(let r=d;r>0;){const n=Math.min(1,r),F=cabin?cabin(x+n/2,temp(t+x)):temp(t+x+n/2),q=rate(F,o);if(soup===null&&f+q*n>=LIM[2])soup=x+(LIM[2]-f)/q;f+=q*n;x+=n;r-=n}return{f,soup,min:x}}
 
 // Hand-drawn tower: flat colour sits slightly off its ink outline; heat squashes scoops, then drips, then puddles
 export const FL=['#fbf0c4','#e08aa2','#ee9a35','#f8d93f','#5f9e4b','#a8d5ea','#f4bd7c','#7a4630'], rnd=n=>{const v=Math.sin(n*127.1+3)*43758.5;return v-Math.floor(v)};
